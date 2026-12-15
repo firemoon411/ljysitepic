@@ -202,5 +202,6 @@ const SUBS = {
 const PHOTOS = [
   // ---- 本人 X 照片（2026-12-15 起用户提供，日期由用户提供，或按帖子 ID 换算成韩国时间）----
   {id: "x20260209", src: "photos/2026/x-20260209.webp", date: "2026-02-09", by: "本人", from: "X", tags: [], cap: "X 发帖（风景）"},
-  {id: "x20260302", src: "photos/2026/x-20260302.webp", date: "2026-03-02", by: "本人", from: "X", tags: ["自拍"], cap: "X 发帖（没有配文）", source: "https://x.com/1ee_Jun_Yxxng/status/2028414944866374063"}
+  {id: "x20260302", src: "photos/2026/x-20260302.webp", date: "2026-03-02", by: "本人", from: "X", tags: ["自拍"], cap: "X 发帖（没有配文）", source: "https://x.com/1ee_Jun_Yxxng/status/2028414944866374063"},
+  {id: "x20260121", src: "photos/2026/x-20260121.webp", date: "2026-01-21", by: "本人", from: "X", tags: [], cap: "生日蛋糕"}
 ];
