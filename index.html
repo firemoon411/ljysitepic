@@ -29,7 +29,7 @@ h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing
 .intro b{color:var(--ink);font:800 1.1em Archivo,sans-serif}
 .note{margin:16px 0 0;font-size:14px;color:var(--acc);border:1px dashed var(--acc);border-radius:10px;padding:8px 12px;display:inline-block}
 /* 模块卡片（同 ljysite .work） */
-.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-block:28px 32px}
+.works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-block:28px 32px}
 .work{display:flex;flex-direction:column;gap:6px;padding:22px 22px 20px;border:1.5px solid var(--ink);border-radius:14px;text-decoration:none;background:var(--bg);transition:background .15s}
 .work:hover,.work:focus-visible{background:var(--soft);outline:none}
 .wk{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:20px;font-weight:900}
@@ -38,8 +38,10 @@ h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing
 .wd8{font:800 clamp(36px,5vw,56px)/1 Archivo,sans-serif;letter-spacing:-.02em;color:var(--acc);font-variant-numeric:tabular-nums}
 .wd8 small{font:500 15px "Noto Sans SC",sans-serif;color:var(--mute);margin-left:6px;letter-spacing:0}
 .wx{font-size:15px}
-.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:auto;padding-top:10px}
 .strip .th{border-radius:6px}
+.work.wide{grid-column:1/-1}.work.wide .strip{grid-template-columns:repeat(10,minmax(0,1fr))}
+.works .work:not(.wide) .wd8{font-size:clamp(32px,4vw,48px)}
 .sec{padding-block:8px 40px}
 .sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 12px;font-size:20px;font-weight:900}
 .sh a{font-size:15px;font-weight:500;color:var(--mute);text-decoration:none}.sh a:hover{color:var(--acc)}
@@ -185,7 +187,7 @@ h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing
 .lbnav button{flex:1;min-height:44px;border:1.5px solid var(--ink);border-radius:999px;background:var(--bg);cursor:pointer}
 .lbnav button:hover{background:var(--ink);color:var(--bg)}.lbnav button:disabled{opacity:.3;pointer-events:none}
 .lbpos{font:500 13px Archivo,sans-serif;color:var(--mute);text-align:center}
-@media(max-width:720px){.works{grid-template-columns:minmax(0,1fr)}.lbin{grid-template-columns:minmax(0,1fr)}.lbimg{min-height:0}.lbimg img,.lbimg .fake{max-height:60vh}.dhead{grid-template-columns:120px minmax(0,1fr);gap:16px}.dhead .cv{width:120px}.dhead .cv b{font-size:15px}}
+@media(max-width:720px){.works{grid-template-columns:minmax(0,1fr)}.work.wide .strip{grid-template-columns:repeat(5,minmax(0,1fr))}.work.wide .strip .th:nth-child(n+6){display:none}.lbin{grid-template-columns:minmax(0,1fr)}.lbimg{min-height:0}.lbimg img,.lbimg .fake{max-height:60vh}.dhead{grid-template-columns:120px minmax(0,1fr);gap:16px}.dhead .cv{width:120px}.dhead .cv b{font-size:15px}}
 @media(max-width:600px){.photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{display:none}.years a{grid-template-columns:minmax(0,1fr) auto}.month{padding:14px 10px 10px}.grid{gap:2px}.d{height:auto;min-height:48px;aspect-ratio:1;padding:3px 4px;font-size:14px}.month.solo .d{height:auto}.d .n{font-size:11px;padding:0 5px;line-height:16px;right:2px;bottom:2px}.fyear{grid-template-columns:minmax(0,1fr);gap:8px}.fy{position:static}.fi{grid-template-columns:minmax(0,1fr) auto;padding:12px}.fi .fd{grid-column:1/-1}.fx{display:none}.pills .sw{margin-left:0}.top .nav{width:100%}}
 </style>
 </head>
@@ -293,15 +295,15 @@ h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing
   // ---------- 首页 ----------
   function home() {
     const latest = PHOTOS.slice(-12).reverse();
-    const pv = arr => `<div class="strip">${arr.slice(0, 5).map(p => `<span class="th">${img(p)}</span>`).join('')}</div>`;
-    const card = (h, t, n, unit, x, list) => `<a class="work" href="${h}"><span class="wk">${t}<span>查看 →</span></span><span class="wd8">${n}<small>${unit}</small></span><span class="wx">${x}</span>${list.length ? pv(list) : ''}</a>`;
+    const pv = (arr, k = 5) => `<div class="strip">${arr.slice(0, k).map(p => `<span class="th">${img(p)}</span>`).join('')}</div>`;
+    const card = (h, t, n, unit, x, list, wide) => `<a class="work${wide ? ' wide' : ''}" href="${h}"><span class="wk">${t}<span>查看 →</span></span><span class="wd8">${n}<small>${unit}</small></span><span class="wx">${x}</span>${list.length ? pv(list, wide ? 10 : 3) : ''}</a>`;
     const yrs = new Set(PHOTOS.map(p => p.date.slice(0, 4)));
     const albN = ALBUMS.filter(a => count('album', a.id)).length, roN = ROLES.filter(r => count('role', r.id)).length, acN = ACTS.filter(a => count('act', a.id)).length;
     return `<header><div class="wrap"><div class="name"><h1>李濬荣</h1><div class="alt"><span class="ko">이준영</span><span class="en">LEE JUN-YOUNG</span><span class="born">图片站</span></div></div>
       <p class="intro">共 <b>${PHOTOS.length}</b> 张图片 · <b>${tagList.length}</b> 个标签 · 覆盖 <b>${yrs.size}</b> 个年份</p>
       ${hasSample ? '<p class="note">现在显示的是示例占位图，等你提供真实图片后替换</p>' : ''}</div></header>
       <section class="wrap works" aria-label="浏览方式">
-        ${card('#cal', '按日历', `${FIRST}–${LAST}`, '', '年 → 月 → 日，看每一天的图片', PHOTOS.slice().reverse())}
+        ${card('#cal', '按日历', `${FIRST}–${LAST}`, '', '年 → 月 → 日，看每一天的图片', PHOTOS.slice().reverse(), true)}
         ${card('#album', '按专辑', albN, ` / ${ALBUMS.length} 张专辑有图`, 'U-KISS、UNB、个人、OST、合作、MV', PHOTOS.filter(p => p.album).reverse())}
         ${card('#role', '按出演角色', roN, ` / ${ROLES.length} 个角色有图`, '电视剧、电影、音乐剧里的角色', PHOTOS.filter(p => p.role).reverse())}
         ${card('#act', '按活动 · 采访 · 杂志', acN, ` / ${ACTS.length} 项有图`, '演唱会、见面会、签售、发布会、颁奖、采访、杂志', PHOTOS.filter(p => p.act).reverse())}
