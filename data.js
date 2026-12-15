@@ -230,5 +230,8 @@ const PHOTOS = [
   {id: "s027", src: "", date: "2025-12-06", act: "a202512061", by: "媒体", from: "新闻媒体", part: "媒体照片", tags: ["红毯", "西装"], cap: "AAA 2025 红毯", sample: true},
   {id: "s028", src: "", date: "2026-05-30", role: "reborn-rookie", by: "官方", from: "电视台 / 平台", part: "剧照", tags: ["西装", "眼镜"], cap: "黄浚炫剧照", sample: true},
   {id: "s029", src: "", date: "2026-07-21", by: "本人", from: "X", tags: ["入伍"], cap: "入伍当天", sample: true},
-  {id: "s030", src: "", date: "2026-08-29", role: "four-hands-two-sonatas", by: "官方", from: "电视台 / 平台", part: "剧照", tags: ["钢琴"], cap: "崔正瑶剧照", sample: true}
+  {id: "s030", src: "", date: "2026-08-29", role: "four-hands-two-sonatas", by: "官方", from: "电视台 / 平台", part: "剧照", tags: ["钢琴"], cap: "崔正瑶剧照", sample: true},
+
+  // ---- 本人 X 照片（2026-12-15 起用户提供，日期按帖子 ID 换算成韩国时间）----
+  {id: "x20260302", src: "photos/2026/x-20260302.webp", date: "2026-03-02", by: "本人", from: "X", tags: ["自拍"], cap: "X 发帖（没有配文）", source: "https://x.com/1ee_Jun_Yxxng/status/2028414944866374063"}
 ];
