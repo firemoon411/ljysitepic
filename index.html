@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>李濬荣图片站</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Archivo:wght@500;800&display=swap" rel="stylesheet">
+<style>
+/* 与 ljysite 同一套配色、字体和组件：白底、近黑字、珊瑚红强调色；Archivo 800 数字 + Noto Sans SC
+   模块配色沿用 ljysite 日历：专辑=蓝，角色=橙，活动/采访/杂志=紫，标签=红 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121014);--ink:light-dark(#141216,#f3eff2);--mute:light-dark(#6d6670,#a59fa8);--line:light-dark(#e6e1e4,#2d2830);--acc:light-dark(#e2384f,#ff5a6e);--soft:light-dark(#fdecef,#2a171c);--card:light-dark(#faf8f9,#1a171c);--pur:light-dark(#7a2fb8,#c89bff);--purbg:light-dark(#f2e8fc,#271a36);--blu:light-dark(#1f5fbf,#7fb0ff);--blubg:light-dark(#e6efff,#14223a);--org:light-dark(#c25a00,#ffa24d);--orgbg:light-dark(#fff0e0,#33220f)}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip;margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+/* 首页头部（同 ljysite） */
+header{padding-block:clamp(40px,7vw,96px) clamp(28px,4vw,48px);border-bottom:2px solid var(--ink)}
+.name{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 24px}
+h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing:-.02em;margin:0}
+.alt{display:flex;flex-direction:column;gap:2px;margin-bottom:calc(-.08 * clamp(48px,9vw,112px))}
+.ko{font-size:clamp(20px,2.6vw,30px);font-weight:700}
+.en{font:800 clamp(16px,1.8vw,20px)/1.2 Archivo,sans-serif;color:var(--acc)}
+.born{font-size:15px;color:var(--mute);margin-top:2px;line-height:1}
+.intro{margin:20px 0 0;color:var(--mute)}
+.intro b{color:var(--ink);font:800 1.1em Archivo,sans-serif}
+.note{margin:16px 0 0;font-size:14px;color:var(--acc);border:1px dashed var(--acc);border-radius:10px;padding:8px 12px;display:inline-block}
+/* 模块卡片（同 ljysite .work） */
+.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-block:28px 32px}
+.work{display:flex;flex-direction:column;gap:6px;padding:22px 22px 20px;border:1.5px solid var(--ink);border-radius:14px;text-decoration:none;background:var(--bg);transition:background .15s}
+.work:hover,.work:focus-visible{background:var(--soft);outline:none}
+.wk{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:20px;font-weight:900}
+.wk span{font-size:15px;font-weight:500;color:var(--mute);white-space:nowrap}
+.work:hover .wk span{color:var(--acc)}
+.wd8{font:800 clamp(36px,5vw,56px)/1 Archivo,sans-serif;letter-spacing:-.02em;color:var(--acc);font-variant-numeric:tabular-nums}
+.wd8 small{font:500 15px "Noto Sans SC",sans-serif;color:var(--mute);margin-left:6px;letter-spacing:0}
+.wx{font-size:15px}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
+.strip .th{border-radius:6px}
+.sec{padding-block:8px 40px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 12px;font-size:20px;font-weight:900}
+.sh a{font-size:15px;font-weight:500;color:var(--mute);text-decoration:none}.sh a:hover{color:var(--acc)}
+/* 顶栏 + 导航 */
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-block:20px;border-bottom:2px solid var(--ink)}
+.back{color:var(--ink);text-decoration:none;font-weight:700}.back b{font-weight:900}.back:hover{color:var(--acc)}
+.nav{display:flex;flex-wrap:wrap;gap:6px}
+.nav a{font-size:14px;text-decoration:none;padding:4px 12px;border-radius:999px;color:var(--mute)}
+.nav a:hover{color:var(--ink);background:var(--card)}.nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.mhero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding-block:clamp(24px,4vw,48px) 20px}
+.mtitle{font-size:clamp(40px,6vw,72px);font-weight:900;line-height:1;letter-spacing:-.02em;margin:0}
+.ybig{font:800 clamp(64px,11vw,140px)/.9 Archivo,sans-serif;letter-spacing:-.03em;margin:0}
+.ywk{font-size:.28em;color:var(--mute);margin-left:.4em;letter-spacing:0}
+.msub{color:var(--mute);margin:8px 0 0;font-size:15px}
+.ynav{display:flex;gap:8px;flex-wrap:wrap}
+.ynav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap}
+.ynav a:hover{background:var(--ink);color:var(--bg)}
+.ynav a[aria-disabled=true]{opacity:.3;pointer-events:none}
+.ybot{justify-content:space-between;margin:8px 0 48px}.ybot a[aria-disabled=true]{visibility:hidden}
+.pills{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:20px;border-bottom:2px solid var(--ink)}
+.pills button{min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:999px;background:var(--bg);cursor:pointer;font-size:15px;font-weight:500;white-space:nowrap}
+.pills button:hover{background:var(--card)}.pills button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pills .sw{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);cursor:pointer}
+.pills .sw input{width:18px;height:18px;accent-color:var(--acc)}
+/* 年份行（同 ljysite 首页） */
+.years{list-style:none;margin:0;padding:0 0 64px}
+.years li{border-bottom:1px solid var(--line)}
+.years a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding-block:clamp(10px,1.6vw,18px);text-decoration:none;transition:background .15s,padding .15s}
+.yr{font:800 clamp(40px,7vw,84px)/1 Archivo,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bar{height:2px;background:var(--line)}
+.go{font-size:15px;color:var(--mute);white-space:nowrap}
+.years a:hover{background:var(--soft);padding-inline:12px}
+.years a:hover .yr,.years a:hover .go{color:var(--acc)}.years a:hover .bar{background:var(--acc)}
+.years .none .yr{color:var(--line)}
+.ycnt{font:800 18px Archivo,sans-serif;color:var(--acc);margin-right:4px}
+/* 日历 */
+.months{display:grid;gap:20px;padding-bottom:24px}
+.month{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px 16px}
+.mh{display:flex;align-items:baseline;gap:8px;margin:0 0 10px}
+.mn{font:800 34px/1 Archivo,sans-serif;letter-spacing:-.02em}.mc{font-size:15px;font-weight:700}
+.mcount{font-size:14px;color:var(--mute);margin-left:6px}.mcount b{color:var(--acc);font:800 15px Archivo,sans-serif}
+.mgo{margin-left:auto;font-size:14px;font-weight:500;color:var(--mute);text-decoration:none;padding:6px 0}.mgo:hover{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-variant-numeric:tabular-nums}
+.wd{font-size:14px;color:var(--mute);padding-bottom:8px}.wd.we{color:var(--acc)}
+.d{position:relative;font-size:16px;height:72px;padding:6px 8px;text-align:left;border-radius:8px;background:var(--bg);border:1px solid var(--line);overflow:hidden;text-decoration:none;display:block}
+.d.we{color:var(--mute)}
+.d.has{color:#fff;border:0;cursor:pointer}
+.d.has .dn{position:relative;z-index:1;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.d.has .bg{position:absolute;inset:0}
+.d.has .bg img{width:100%;height:100%;object-fit:cover;display:block}
+.d.has::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 45%,rgba(0,0,0,.4))}
+.d.has:hover{outline:2px solid var(--acc);outline-offset:1px}
+.d .n{position:absolute;right:6px;bottom:4px;z-index:1;font:800 13px Archivo,sans-serif;background:var(--acc);color:#fff;border-radius:999px;padding:0 7px;line-height:20px}
+.month.solo .d{height:120px}
+/* 缩略图 / 占位图 */
+.th{position:relative;display:block;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--card);border:0;padding:0;cursor:pointer;width:100%}
+.th img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}
+.th:hover img{transform:scale(1.04)}
+.th:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.fake{width:100%;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:2px;padding:10px;text-align:left;background:repeating-linear-gradient(135deg,var(--h1) 0 12px,var(--h2) 12px 24px);color:var(--ink)}
+.fake b{font-size:14px;font-weight:700;line-height:1.3;background:var(--bg);border-radius:4px;padding:0 4px}
+.fake span{font:500 12px Archivo,sans-serif;color:var(--mute);background:var(--bg);border-radius:4px;padding:0 4px}
+.fake i{position:absolute;top:8px;left:8px;font-style:normal;font-size:12px;font-weight:700;color:var(--acc);background:var(--bg);border:1px dashed var(--acc);border-radius:4px;padding:0 5px}
+.fx .fake b,.fx .fake span,.fx .fake i,.photos .fake b,.photos .fake span,.strip .fake b,.strip .fake span,.strip .fake i,.d .fake b,.d .fake span,.d .fake i{display:none}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;padding-block:20px 48px}
+.pcap{font-size:14px;margin-top:6px;line-height:1.4}.pcap span{display:block;color:var(--mute);font:500 13px Archivo,sans-serif}
+.empty{color:var(--mute);padding:32px 0 48px}
+/* 标签筛选 */
+.tagbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-top:20px}
+.tagbar .tlb{font-size:14px;color:var(--mute);margin-right:4px}
+.chip{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:14px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.chip small{font:500 12px Archivo,sans-serif;color:var(--mute)}
+.chip:hover{border-color:var(--acc);color:var(--acc)}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}.chip[aria-pressed=true] small{color:#fff}
+.chip.clr{border-style:dashed;color:var(--mute)}
+.cloud{display:flex;flex-wrap:wrap;gap:8px;padding-block:20px 48px}
+.cloud .chip{min-height:40px;font-size:16px;padding:0 16px}
+/* 链接标签（专辑/角色/活动） */
+.lk{display:inline-flex;align-items:center;gap:4px;padding:1px 10px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.lk.al{background:var(--blubg);color:var(--blu)}.lk.ro{background:var(--orgbg);color:var(--org)}.lk.ac{background:var(--purbg);color:var(--pur)}.lk.tg{background:var(--soft);color:var(--acc)}
+.lk:hover{text-decoration:underline}
+/* 专辑 / 角色卡片 */
+.era{padding-block:28px 8px;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+.era h3{font-size:clamp(24px,3vw,32px);font-weight:900;margin:0 0 14px;display:flex;align-items:baseline;gap:10px}
+.era h3 span{font:800 15px Archivo,sans-serif;color:var(--acc)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px 14px;padding-bottom:24px}
+.cd{display:block;text-decoration:none}
+.cv{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:repeating-linear-gradient(135deg,var(--soft) 0 10px,var(--bg) 10px 20px);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center}
+.cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cv b{font-size:20px;font-weight:900;line-height:1.2;overflow-wrap:anywhere}.cv span{font-size:13px;color:var(--mute)}
+.cv .cnt{position:absolute;right:8px;bottom:8px;font:800 13px Archivo,sans-serif;background:var(--acc);color:#fff;border-radius:999px;padding:0 8px;line-height:22px}
+.cv .cnt.z{background:var(--bg);color:var(--mute);border:1px solid var(--line)}
+.cd:hover .cv{outline:2px solid var(--ink);outline-offset:2px}
+.ct{font-size:15px;font-weight:700;margin-top:8px;line-height:1.35;overflow-wrap:anywhere}
+.cm{font-size:13px;color:var(--mute);font-family:Archivo,"Noto Sans SC",sans-serif}
+.ro .cv{background:var(--orgbg);border:0;color:var(--org)}
+.cd.dim{opacity:.55}
+/* 详情页头 */
+.dhead{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:end;padding-block:clamp(24px,4vw,40px) 20px;border-bottom:2px solid var(--ink)}
+.dhead .cv{width:200px}
+.dk{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.dt{font-size:clamp(32px,5vw,56px);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin:0;overflow-wrap:anywhere}
+.dm{color:var(--mute);margin:10px 0 0;font-size:15px}
+/* 活动列表 */
+.fyear{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,10fr);gap:24px;padding-block:24px;border-bottom:1px solid var(--line)}
+.fy{font:800 clamp(32px,4vw,48px)/1 Archivo,sans-serif;letter-spacing:-.02em;align-self:start;position:sticky;top:16px}
+.fl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.fi{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none}
+.fi:hover{border-color:var(--ink)}
+.fi.z{opacity:.6}
+.fd{font:500 15px Archivo,sans-serif;color:var(--mute);font-variant-numeric:tabular-nums}
+.ft{font-size:17px;font-weight:700;line-height:1.35}.ft .lk{margin-right:8px;vertical-align:2px}
+.fn{font-size:14px;color:var(--mute);margin-top:2px}
+.fx{display:flex;gap:4px}.fx .th{width:52px;border-radius:6px}
+.fc{font:800 15px Archivo,sans-serif;color:var(--acc);white-space:nowrap}.fc.z{color:var(--mute);font:400 13px "Noto Sans SC",sans-serif}
+/* 日期页 */
+.dlinks{display:flex;flex-wrap:wrap;gap:6px;padding-top:16px}
+.mday{padding-top:28px}.mday h3{margin:0;font:800 26px Archivo,sans-serif;display:flex;align-items:baseline;gap:10px}
+.mday h3 a{text-decoration:none}.mday h3 a:hover{color:var(--acc)}.mday h3 span{font:500 14px "Noto Sans SC",sans-serif;color:var(--mute)}
+.mday .photos{padding-block:12px 0}
+/* 看大图 */
+.lb{border:0;padding:0;border-radius:16px;background:var(--bg);color:var(--ink);width:min(1000px,calc(100vw - 24px));max-height:calc(100vh - 24px)}
+.lb::backdrop{background:rgba(0,0,0,.7)}
+.lbin{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.lbimg{background:#000;display:flex;align-items:center;justify-content:center;min-height:360px;max-height:calc(100vh - 24px);position:relative}
+.lbimg img{max-width:100%;max-height:calc(100vh - 24px);display:block}
+.lbimg .fake{aspect-ratio:1;max-height:calc(100vh - 24px)}
+.lbside{padding:20px;display:flex;flex-direction:column;gap:12px;overflow:auto;max-height:calc(100vh - 24px)}
+.lbtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lbdate{font:800 28px Archivo,sans-serif;text-decoration:none}.lbdate:hover{color:var(--acc)}
+.lbx{min-width:44px;min-height:44px;border:0;background:none;font-size:26px;cursor:pointer}
+.lbcap{font-size:17px;font-weight:700;margin:0}
+.lbrow{display:flex;flex-wrap:wrap;gap:6px}
+.lbl{font-size:13px;color:var(--mute);margin:4px 0 -4px}
+.lbsrc{font-size:14px;color:var(--mute);word-break:break-all}
+.lbnav{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+.lbnav button{flex:1;min-height:44px;border:1.5px solid var(--ink);border-radius:999px;background:var(--bg);cursor:pointer}
+.lbnav button:hover{background:var(--ink);color:var(--bg)}.lbnav button:disabled{opacity:.3;pointer-events:none}
+.lbpos{font:500 13px Archivo,sans-serif;color:var(--mute);text-align:center}
+@media(max-width:720px){.works{grid-template-columns:minmax(0,1fr)}.lbin{grid-template-columns:minmax(0,1fr)}.lbimg{min-height:0}.lbimg img,.lbimg .fake{max-height:60vh}.dhead{grid-template-columns:120px minmax(0,1fr);gap:16px}.dhead .cv{width:120px}.dhead .cv b{font-size:15px}}
+@media(max-width:600px){.photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{display:none}.years a{grid-template-columns:minmax(0,1fr) auto}.month{padding:14px 10px 10px}.grid{gap:2px}.d{height:auto;min-height:48px;aspect-ratio:1;padding:3px 4px;font-size:14px}.month.solo .d{height:auto}.d .n{font-size:11px;padding:0 5px;line-height:16px;right:2px;bottom:2px}.fyear{grid-template-columns:minmax(0,1fr);gap:8px}.fy{position:static}.fi{grid-template-columns:minmax(0,1fr) auto;padding:12px}.fi .fd{grid-column:1/-1}.fx{display:none}.pills .sw{margin-left:0}.top .nav{width:100%}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<dialog class="lb" id="lb" aria-label="查看图片"><div class="lbin"><div class="lbimg" id="lbimg"></div><div class="lbside" id="lbside"></div></div></dialog>
+<script src="data.js"></script>
+<script>
+(() => {
+  const FIRST = 2014, LAST = 2026;
+  const $app = document.getElementById('app');
+  const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const p2 = n => String(n).padStart(2, '0');
+  const WK = '日一二三四五六';
+  const dot = d => d.replace(/-/g, '.');
+  const byId = (arr) => Object.fromEntries(arr.map(x => [x.id, x]));
+  const AL = byId(ALBUMS), RO = byId(ROLES), AC = byId(ACTS);
+  PHOTOS.sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+  const PI = byId(PHOTOS);
+  const count = (key, id) => PHOTOS.filter(p => p[key] === id).length;
+  const TAGS = {}; PHOTOS.forEach(p => (p.tags || []).forEach(t => TAGS[t] = (TAGS[t] || 0) + 1));
+  const tagList = Object.entries(TAGS).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh'));
+  const hasSample = PHOTOS.some(p => p.sample);
+  // 占位图颜色：按 id 变一点，免得一片一样
+  const HUES = [['var(--soft)', 'var(--bg)'], ['var(--blubg)', 'var(--bg)'], ['var(--orgbg)', 'var(--bg)'], ['var(--purbg)', 'var(--bg)']];
+  const hue = id => HUES[[...id].reduce((s, c) => s + c.charCodeAt(0), 0) % HUES.length];
+  const fake = p => { const [h1, h2] = hue(p.id); return `<div class="fake" style="--h1:${h1};--h2:${h2}">${p.sample ? '<i>示例</i>' : ''}<b>${esc(p.cap || '图片')}</b><span>${dot(p.date)}</span></div>`; };
+  const img = (p, big) => p.src ? `<img src="${esc(p.src)}" alt="${esc(p.cap || dot(p.date))}"${big ? '' : ' loading="lazy"'}>` : fake(p);
+  const thumb = (p, list) => `<button class="th" data-pid="${p.id}" data-list="${list}" aria-label="${esc(p.cap || '图片')} ${dot(p.date)}">${img(p)}</button>`;
+  const linkOf = p => [
+    p.album && AL[p.album] ? `<a class="lk al" href="#album/${p.album}">专辑 · ${esc(AL[p.album].name)}</a>` : '',
+    p.role && RO[p.role] ? `<a class="lk ro" href="#role/${p.role}">${esc(RO[p.role].role)} · 《${esc(RO[p.role].work)}》</a>` : '',
+    p.act && AC[p.act] ? `<a class="lk ac" href="#act/${p.act}">${esc(AC[p.act].sub || AC[p.act].type)} · ${esc(AC[p.act].title)}</a>` : ''
+  ].join('');
+
+  const NAV = [['cal', '日历'], ['album', '专辑'], ['role', '角色'], ['act', '活动 · 采访 · 杂志'], ['tag', '标签']];
+  const top = (sec, back) => `<div class="top"><a class="back" href="${back ? back[0] : '#'}">← ${back ? back[1] : '<b>李濬荣</b> 图片站'}</a><nav class="nav">${NAV.map(([k, t]) => `<a href="#${k}"${k === sec ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav></div>`;
+
+  // ---------- 图片网格 + 标签筛选 ----------
+  // 每个网格有一个 key；筛选状态记在 FILTER[key]，多个标签同时选中 = 都要有
+  const LISTS = {}, FILTER = {};
+  function gallery(key, list, opt = {}) {
+    LISTS[key] = list; FILTER[key] = FILTER[key] || new Set();
+    const tc = {}; list.forEach(p => (p.tags || []).forEach(t => tc[t] = (tc[t] || 0) + 1));
+    const tags = Object.entries(tc).sort((a, b) => b[1] - a[1]);
+    const bar = !opt.noTags && tags.length > 1 ? `<div class="tagbar" data-gal="${key}"><span class="tlb">按标签筛选</span>${tags.map(([t, n]) => `<button class="chip" data-tag="${esc(t)}" aria-pressed="${FILTER[key].has(t)}">${esc(t)} <small>${n}</small></button>`).join('')}<button class="chip clr" data-clear>清除</button></div>` : '';
+    return `${bar}<div class="photos" id="g-${key}">${gridHTML(key)}</div>`;
+  }
+  function shown(key) { const f = FILTER[key]; return LISTS[key].filter(p => [...f].every(t => (p.tags || []).includes(t))); }
+  function gridHTML(key) {
+    const l = shown(key);
+    if (!LISTS[key].length) return `<p class="empty">这里还没有图片。在 data.js 的 PHOTOS 里加一行就会出现。</p>`;
+    if (!l.length) return `<p class="empty">没有同时带这些标签的图片。</p>`;
+    return l.map(p => `<div>${thumb(p, key)}<div class="pcap">${esc(p.cap || '')}<span>${dot(p.date)}</span></div></div>`).join('');
+  }
+  $app.addEventListener('click', e => {
+    const chip = e.target.closest('[data-gal] .chip');
+    if (chip) {
+      const key = chip.parentElement.dataset.gal, f = FILTER[key];
+      if (chip.hasAttribute('data-clear')) f.clear(); else { const t = chip.dataset.tag; f.has(t) ? f.delete(t) : f.add(t); }
+      chip.parentElement.querySelectorAll('[data-tag]').forEach(b => b.setAttribute('aria-pressed', f.has(b.dataset.tag)));
+      document.getElementById('g-' + key).innerHTML = gridHTML(key);
+      return;
+    }
+    const th = e.target.closest('.th[data-pid]');
+    if (th) { e.preventDefault(); openLB(th.dataset.list, th.dataset.pid); }
+  });
+
+  // ---------- 大图 ----------
+  const lb = document.getElementById('lb'); let cur = null;
+  function openLB(key, pid) {
+    const list = key && LISTS[key] ? shown(key) : PHOTOS;
+    cur = {list, i: Math.max(0, list.findIndex(p => p.id === pid))};
+    drawLB(); if (!lb.open) lb.showModal();
+  }
+  function drawLB() {
+    const p = cur.list[cur.i], d = new Date(p.date + 'T00:00:00');
+    document.getElementById('lbimg').innerHTML = img(p, true);
+    const links = linkOf(p);
+    document.getElementById('lbside').innerHTML = `<div class="lbtop"><a class="lbdate" href="#cal/${p.date}">${dot(p.date)} <small style="font:500 14px 'Noto Sans SC';color:var(--mute)">周${WK[d.getDay()]}</small></a><button class="lbx" id="lbx" aria-label="关闭">×</button></div>
+      ${p.cap ? `<p class="lbcap">${esc(p.cap)}</p>` : ''}${p.sample ? '<span class="note" style="margin:0">示例占位图，不是真实图片</span>' : ''}
+      ${links ? `<div class="lbl">出处分类</div><div class="lbrow">${links}</div>` : ''}
+      ${(p.tags || []).length ? `<div class="lbl">标签</div><div class="lbrow">${p.tags.map(t => `<a class="lk tg" href="#tag/${encodeURIComponent(t)}">#${esc(t)}</a>`).join('')}</div>` : ''}
+      ${p.source ? `<div class="lbsrc">来源：<a href="${esc(p.source)}" target="_blank" rel="noopener">${esc(p.source)}</a></div>` : ''}
+      <div class="lbnav"><button id="lbp" ${cur.i ? '' : 'disabled'}>← 上一张</button><button id="lbn" ${cur.i < cur.list.length - 1 ? '' : 'disabled'}>下一张 →</button></div>
+      <div class="lbpos">${cur.i + 1} / ${cur.list.length}</div>`;
+  }
+  lb.addEventListener('click', e => {
+    if (e.target === lb || e.target.id === 'lbx') return lb.close();
+    if (e.target.id === 'lbp' && cur.i > 0) { cur.i--; drawLB(); }
+    if (e.target.id === 'lbn' && cur.i < cur.list.length - 1) { cur.i++; drawLB(); }
+    if (e.target.closest('a[href^="#"]')) lb.close();
+  });
+  document.addEventListener('keydown', e => {
+    if (!lb.open) return;
+    if (e.key === 'ArrowLeft' && cur.i > 0) { cur.i--; drawLB(); }
+    if (e.key === 'ArrowRight' && cur.i < cur.list.length - 1) { cur.i++; drawLB(); }
+  });
+
+  // ---------- 首页 ----------
+  function home() {
+    const latest = PHOTOS.slice(-12).reverse();
+    const pv = arr => `<div class="strip">${arr.slice(0, 5).map(p => `<span class="th">${img(p)}</span>`).join('')}</div>`;
+    const card = (h, t, n, unit, x, list) => `<a class="work" href="${h}"><span class="wk">${t}<span>查看 →</span></span><span class="wd8">${n}<small>${unit}</small></span><span class="wx">${x}</span>${list.length ? pv(list) : ''}</a>`;
+    const yrs = new Set(PHOTOS.map(p => p.date.slice(0, 4)));
+    const albN = ALBUMS.filter(a => count('album', a.id)).length, roN = ROLES.filter(r => count('role', r.id)).length, acN = ACTS.filter(a => count('act', a.id)).length;
+    return `<header><div class="wrap"><div class="name"><h1>李濬荣</h1><div class="alt"><span class="ko">이준영</span><span class="en">LEE JUN-YOUNG</span><span class="born">图片站</span></div></div>
+      <p class="intro">共 <b>${PHOTOS.length}</b> 张图片 · <b>${tagList.length}</b> 个标签 · 覆盖 <b>${yrs.size}</b> 个年份</p>
+      ${hasSample ? '<p class="note">现在显示的是示例占位图，等你提供真实图片后替换</p>' : ''}</div></header>
+      <section class="wrap works" aria-label="浏览方式">
+        ${card('#cal', '按日历', `${FIRST}–${LAST}`, '', '年 → 月 → 日，看每一天的图片', PHOTOS.slice().reverse())}
+        ${card('#album', '按专辑', albN, ` / ${ALBUMS.length} 张专辑有图`, 'U-KISS、UNB、个人、OST、合作、MV', PHOTOS.filter(p => p.album).reverse())}
+        ${card('#role', '按出演角色', roN, ` / ${ROLES.length} 个角色有图`, '电视剧、电影、音乐剧里的角色', PHOTOS.filter(p => p.role).reverse())}
+        ${card('#act', '按活动 · 采访 · 杂志', acN, ` / ${ACTS.length} 项有图`, '演唱会、见面会、签售、发布会、颁奖、采访、杂志', PHOTOS.filter(p => p.act).reverse())}
+      </section>
+      <section class="wrap sec"><h2 class="sh">最近日期的图片<a href="#cal">去日历 →</a></h2><div class="photos" style="padding-top:0">${(LISTS.latest = latest, latest.map(p => `<div>${thumb(p, 'latest')}<div class="pcap">${esc(p.cap)}<span>${dot(p.date)}</span></div></div>`).join(''))}</div></section>
+      <section class="wrap sec"><h2 class="sh">标签<a href="#tag">全部标签 →</a></h2><div class="cloud" style="padding-top:0">${tagList.map(([t, n]) => `<a class="chip" href="#tag/${encodeURIComponent(t)}">${esc(t)} <small>${n}</small></a>`).join('')}</div></section>`;
+  }
+
+  // ---------- 日历 ----------
+  const inDay = d => PHOTOS.filter(p => p.date === d);
+  function calYears() {
+    let h = '';
+    for (let y = LAST; y >= FIRST; y--) {
+      const n = PHOTOS.filter(p => p.date.startsWith(y)).length;
+      h += `<li${n ? '' : ' class="none"'}><a href="#cal/${y}"><span class="yr">${y}</span><span class="bar"></span><span class="go">${n ? `<span class="ycnt">${n}</span>张图片 →` : '暂无图片 →'}</span></a></li>`;
+    }
+    return `<div class="wrap">${top('cal')}<div class="mhero"><div><h2 class="mtitle">按日历浏览</h2><p class="msub">选年份 → 看每个月 → 点有图片的日子</p></div></div><ol class="years">${h}</ol></div>`;
+  }
+  function monthGrid(y, m, solo) {
+    const first = new Date(y, m, 1), days = new Date(y, m + 1, 0).getDate(), off = (first.getDay() + 6) % 7;
+    let g = ['一','二','三','四','五','六','日'].map((w, i) => `<div class="wd${i > 4 ? ' we' : ''}">${w}</div>`).join('') + '<div></div>'.repeat(off);
+    for (let d = 1; d <= days; d++) {
+      const k = `${y}-${p2(m + 1)}-${p2(d)}`, ps = inDay(k), we = (off + d - 1) % 7 > 4;
+      g += ps.length ? `<a class="d has" href="#cal/${k}" aria-label="${m + 1}月${d}日 ${ps.length} 张图片"><span class="bg">${img(ps[0])}</span><span class="dn">${d}</span><span class="n">${ps.length}</span></a>`
+        : `<div class="d${we ? ' we' : ''}">${d}</div>`;
+    }
+    const n = PHOTOS.filter(p => p.date.startsWith(`${y}-${p2(m + 1)}`)).length;
+    return `<section class="month${solo ? ' solo' : ''}"><div class="mh"><span class="mn">${p2(m + 1)}</span><span class="mc">${m + 1} 月</span>${n ? `<span class="mcount"><b>${n}</b> 张</span>` : ''}${solo ? '' : `<a class="mgo" href="#cal/${y}-${p2(m + 1)}">查看本月 →</a>`}</div><div class="grid">${g}</div></section>`;
+  }
+  function calYear(y) {
+    const nav = (cls) => `<nav class="ynav ${cls}"><a href="#cal/${y - 1}" ${y > FIRST ? '' : 'aria-disabled="true"'}>← 上一年${cls ? ' ' + (y - 1) : ''}</a><a href="#cal/${y + 1}" ${y < LAST ? '' : 'aria-disabled="true"'}>${cls ? (y + 1) + ' ' : ''}下一年 →</a></nav>`;
+    const n = PHOTOS.filter(p => p.date.startsWith(y)).length;
+    return `<div class="wrap">${top('cal', ['#cal', '<b>日历</b> 全部年份'])}<div class="mhero"><div><h2 class="ybig">${y}</h2><p class="msub">${n ? `这一年有 ${n} 张图片` : '这一年还没有图片'}</p></div>${nav('')}</div>
+      <div class="months">${Array.from({length: 12}, (_, m) => monthGrid(y, m)).join('')}</div>${nav('ybot')}</div>`;
+  }
+  function calMonth(y, m) {
+    const pm = m ? [y, m - 1] : [y - 1, 11], nm = m < 11 ? [y, m + 1] : [y + 1, 0];
+    const ym = (a) => `${a[0]}-${p2(a[1] + 1)}`, ok = a => a[0] >= FIRST && a[0] <= LAST;
+    const nav = cls => `<nav class="ynav ${cls}"><a href="#cal/${ym(pm)}" ${ok(pm) ? '' : 'aria-disabled="true"'}>← 上个月</a><a href="#cal/${ym(nm)}" ${ok(nm) ? '' : 'aria-disabled="true"'}>下个月 →</a></nav>`;
+    const key = `${y}-${p2(m + 1)}`, ps = PHOTOS.filter(p => p.date.startsWith(key));
+    const days = [...new Set(ps.map(p => p.date))];
+    const body = days.map(d => { const w = WK[new Date(d + 'T00:00:00').getDay()]; return `<div class="mday"><h3><a href="#cal/${d}">${d.slice(5).replace('-', '.')}</a><span>周${w} · ${inDay(d).length} 张</span></h3>${gallery('d' + d, inDay(d), {noTags: true})}</div>`; }).join('');
+    return `<div class="wrap">${top('cal', ['#cal/' + y, `<b>${y}</b> 年`])}<div class="mhero"><div><h2 class="ybig">${y}.${p2(m + 1)}</h2><p class="msub">${ps.length ? `本月 ${ps.length} 张图片` : '本月还没有图片'}</p></div>${nav('')}</div>
+      ${monthGrid(y, m, true)}${body || '<p class="empty">本月还没有图片。</p>'}<div style="height:24px"></div>${nav('ybot')}</div>`;
+  }
+  function calDay(k) {
+    const [y, m] = k.split('-').map(Number), d = new Date(k + 'T00:00:00');
+    const days = [...new Set(PHOTOS.map(p => p.date))];
+    const prev = days.filter(x => x < k).pop(), next = days.find(x => x > k);
+    const ps = inDay(k);
+    const links = [...new Set(ps.map(p => linkOf(p)))].join('');
+    const nav = cls => `<nav class="ynav ${cls}"><a href="#cal/${prev || ''}" ${prev ? '' : 'aria-disabled="true"'}>← 上一个有图的日子${prev ? ' ' + dot(prev) : ''}</a><a href="#cal/${next || ''}" ${next ? '' : 'aria-disabled="true"'}>${next ? dot(next) + ' ' : ''}下一个 →</a></nav>`;
+    return `<div class="wrap">${top('cal', [`#cal/${y}-${p2(m)}`, `<b>${y}.${p2(m)}</b> 月`])}<div class="mhero"><div><h2 class="ybig">${dot(k)}<span class="ywk">周${WK[d.getDay()]}</span></h2><p class="msub">${ps.length ? `这一天有 ${ps.length} 张图片` : '这一天还没有图片'}</p>${links ? `<div class="dlinks">${links}</div>` : ''}</div></div>
+      ${gallery('day' + k, ps)}${nav('ybot')}</div>`;
+  }
+
+  // ---------- 专辑 ----------
+  let onlyHas = {album: false, role: false, act: false};
+  const cntBadge = n => `<span class="cnt${n ? '' : ' z'}">${n || '暂无'}${n ? ' 张' : ''}</span>`;
+  function albums() {
+    const eras = [...new Set(ALBUMS.map(a => a.era))];
+    return `<div class="wrap">${top('album')}<div class="mhero"><div><h2 class="mtitle">按专辑浏览</h2><p class="msub">封面来自音乐作品页；点进去看这张专辑的概念照、舞台照等</p></div></div>
+      <nav class="pills" data-pills="album">${eras.map(e => `<button data-to="${esc(e)}">${esc(e)}</button>`).join('')}<label class="sw"><input type="checkbox" data-only="album" ${onlyHas.album ? 'checked' : ''}>只看有图片的</label></nav>
+      ${eras.map(e => `<section class="era" id="era-${esc(e)}"><h3>${esc(e)}<span>${ALBUMS.filter(a => a.era === e).length}</span></h3><div class="cards">${ALBUMS.filter(a => a.era === e).map(a => { const n = count('album', a.id); return onlyHas.album && !n ? '' : `<a class="cd${n ? '' : ' dim'}" href="#album/${a.id}"><div class="cv">${a.cover ? `<img src="${esc(a.cover)}" alt="" loading="lazy">` : `<b>${esc(a.name)}</b>`}${cntBadge(n)}</div><div class="ct">${esc(a.name)}</div><div class="cm">${esc(a.date)}${a.kind ? ' · ' + esc(a.kind) : ''}</div></a>`; }).join('')}</div></section>`).join('')}<div style="height:48px"></div></div>`;
+  }
+  function album(id) {
+    const a = AL[id]; if (!a) return notFound();
+    const ps = PHOTOS.filter(p => p.album === id);
+    return `<div class="wrap">${top('album', ['#album', '<b>专辑</b> 全部'])}<div class="dhead"><div class="cv">${a.cover ? `<img src="${esc(a.cover)}" alt="">` : `<b>${esc(a.name)}</b>`}</div><div><div class="dk"><span class="lk al">${esc(a.era)}</span>${a.kind ? `<span class="lk al">${esc(a.kind)}</span>` : ''}</div><h2 class="dt">${esc(a.name)}</h2><p class="dm">${esc(a.date)} 发行 · ${ps.length} 张图片</p></div></div>${gallery('al' + id, ps)}</div>`;
+  }
+
+  // ---------- 角色 ----------
+  let roleType = '全部';
+  function roles() {
+    const types = ['全部', ...new Set(ROLES.map(r => r.type))];
+    const list = ROLES.filter(r => (roleType === '全部' || r.type === roleType) && (!onlyHas.role || count('role', r.id))).slice().sort((a, b) => b.date.localeCompare(a.date));
+    return `<div class="wrap">${top('role')}<div class="mhero"><div><h2 class="mtitle">按出演角色浏览</h2><p class="msub">剧照、角色海报、拍摄花絮按角色归类，新作品在前</p></div></div>
+      <nav class="pills" data-pills="role">${types.map(t => `<button data-rt="${t}" aria-pressed="${t === roleType}">${t}</button>`).join('')}<label class="sw"><input type="checkbox" data-only="role" ${onlyHas.role ? 'checked' : ''}>只看有图片的</label></nav>
+      <div class="cards" style="padding-top:24px">${list.map(r => { const n = count('role', r.id); return `<a class="cd ro${n ? '' : ' dim'}" href="#role/${r.id}"><div class="cv">${r.img ? `<img src="${esc(r.img)}" alt="" loading="lazy">` : `<b>${esc(r.role || '?')}</b><span>角色图待补</span>`}${cntBadge(n)}</div><div class="ct">${esc(r.role || '角色未公开')}</div><div class="cm">《${esc(r.work)}》· ${esc(r.date.slice(0, 4))} · ${esc(r.type)}</div></a>`; }).join('') || '<p class="empty">没有符合条件的角色。</p>'}</div><div style="height:48px"></div></div>`;
+  }
+  function role(id) {
+    const r = RO[id]; if (!r) return notFound();
+    const ps = PHOTOS.filter(p => p.role === id);
+    return `<div class="wrap">${top('role', ['#role', '<b>角色</b> 全部'])}<div class="dhead ro"><div class="cv">${r.img ? `<img src="${esc(r.img)}" alt="">` : `<b>${esc(r.role || '?')}</b>`}</div><div><div class="dk"><span class="lk ro">${esc(r.type)}</span><span class="lk ro">${esc(r.workEn)}</span></div><h2 class="dt">${esc(r.role || '角色未公开')}</h2><p class="dm">《${esc(r.work)}》· ${esc(r.date)} · ${ps.length} 张图片</p></div></div>${gallery('ro' + id, ps)}</div>`;
+  }
+
+  // ---------- 活动 / 采访 / 杂志 ----------
+  let actType = '全部';
+  const range = a => a.dates.length > 1 ? `${dot(a.dates[0])} – ${dot(a.dates[a.dates.length - 1]).slice(a.dates[0].slice(0, 4) === a.dates[a.dates.length - 1].slice(0, 4) ? 5 : 0)}` : dot(a.dates[0]);
+  function acts() {
+    const types = ['全部', '活动', '采访', '杂志'];
+    const list = ACTS.filter(a => (actType === '全部' || a.type === actType) && (!onlyHas.act || count('act', a.id)));
+    const yrs = [...new Set(list.map(a => a.dates[0].slice(0, 4)))].reverse();
+    return `<div class="wrap">${top('act')}<div class="mhero"><div><h2 class="mtitle">活动 · 采访 · 杂志</h2><p class="msub">活动列表来自主站日历（演唱会、见面会、签售会、发布会、颁奖典礼）；采访、杂志目前只有示例</p></div></div>
+      <nav class="pills" data-pills="act">${types.map(t => `<button data-at="${t}" aria-pressed="${t === actType}">${t} <small style="opacity:.6">${ACTS.filter(a => t === '全部' || a.type === t).length}</small></button>`).join('')}<label class="sw"><input type="checkbox" data-only="act" ${onlyHas.act ? 'checked' : ''}>只看有图片的</label></nav>
+      ${yrs.map(y => `<section class="fyear"><div class="fy">${y}</div><ul class="fl">${list.filter(a => a.dates[0].startsWith(y)).reverse().map(a => { const ps = PHOTOS.filter(p => p.act === a.id); return `<li><a class="fi${ps.length ? '' : ' z'}" href="#act/${a.id}"><span class="fd">${range(a).slice(5)}</span><div><div class="ft"><span class="lk ac">${esc(a.sub || a.type)}</span>${esc(a.title)}</div>${a.note ? `<div class="fn">${esc(a.note)}</div>` : ''}</div><div style="display:flex;align-items:center;gap:12px">${ps.length ? `<span class="fx">${ps.slice(0, 3).map(p => `<span class="th">${img(p)}</span>`).join('')}</span><span class="fc">${ps.length} 张</span>` : '<span class="fc z">暂无图片</span>'}</div></a></li>`; }).join('')}</ul></section>`).join('') || '<p class="empty">没有符合条件的条目。</p>'}<div style="height:48px"></div></div>`;
+  }
+  function act(id) {
+    const a = AC[id]; if (!a) return notFound();
+    const ps = PHOTOS.filter(p => p.act === id);
+    const days = a.dates.length > 1 ? `<div class="dlinks">${a.dates.map(d => `<a class="chip" href="#cal/${d}">${dot(d).slice(5)}</a>`).join('')}</div>` : '';
+    return `<div class="wrap">${top('act', ['#act', '<b>活动 · 采访 · 杂志</b> 全部'])}<div class="mhero" style="border-bottom:2px solid var(--ink)"><div><div class="dk"><span class="lk ac">${esc(a.type)}</span>${a.sub ? `<span class="lk ac">${esc(a.sub)}</span>` : ''}</div><h2 class="dt">${esc(a.title)}</h2><p class="dm">${range(a)}${a.note ? ' · ' + esc(a.note) : ''} · ${ps.length} 张图片</p>${days}</div></div>${gallery('ac' + id, ps)}</div>`;
+  }
+
+  // ---------- 标签 ----------
+  function tags() {
+    return `<div class="wrap">${top('tag')}<div class="mhero"><div><h2 class="mtitle">全部标签</h2><p class="msub">每张图片可以打多个标签；点标签看所有带这个标签的图片</p></div></div><div class="cloud" style="border-top:2px solid var(--ink)">${tagList.map(([t, n]) => `<a class="chip" href="#tag/${encodeURIComponent(t)}">${esc(t)} <small>${n}</small></a>`).join('') || '<p class="empty">还没有标签。</p>'}</div></div>`;
+  }
+  function tag(t) {
+    const ps = PHOTOS.filter(p => (p.tags || []).includes(t));
+    return `<div class="wrap">${top('tag', ['#tag', '<b>标签</b> 全部'])}<div class="mhero" style="border-bottom:2px solid var(--ink)"><div><h2 class="mtitle">#${esc(t)}</h2><p class="msub">${ps.length} 张图片 · 可以再叠加其它标签筛选</p></div></div>${gallery('tg' + t, ps)}</div>`;
+  }
+
+  // ---------- 全部图片 ----------
+  function notFound() { return `<div class="wrap">${top('')}<p class="empty">找不到这个页面。<a href="#">回首页</a></p></div>`; }
+
+  $app.addEventListener('click', e => {
+    const b = e.target.closest('[data-pills] button');
+    if (!b) return;
+    if (b.dataset.to) return document.getElementById('era-' + b.dataset.to).scrollIntoView({behavior: 'smooth'});
+    if (b.dataset.rt) { roleType = b.dataset.rt; route(true); }
+    if (b.dataset.at) { actType = b.dataset.at; route(true); }
+  });
+  $app.addEventListener('change', e => { const c = e.target.closest('[data-only]'); if (c) { onlyHas[c.dataset.only] = c.checked; route(true); } });
+
+  function route(keep) {
+    const h = decodeURIComponent(location.hash.slice(1));
+    const [sec, arg] = [h.split('/')[0], h.split('/').slice(1).join('/')];
+    let html;
+    if (sec === 'cal') {
+      if (!arg) html = calYears();
+      else if (/^\d{4}$/.test(arg)) html = calYear(+arg);
+      else if (/^\d{4}-\d{2}$/.test(arg)) html = calMonth(+arg.slice(0, 4), +arg.slice(5) - 1);
+      else if (/^\d{4}-\d{2}-\d{2}$/.test(arg)) html = calDay(arg);
+      else html = notFound();
+    } else if (sec === 'album') html = arg ? album(arg) : albums();
+    else if (sec === 'role') html = arg ? role(arg) : roles();
+    else if (sec === 'act') html = arg ? act(arg) : acts();
+    else if (sec === 'tag') html = arg ? tag(arg) : tags();
+    else html = home();
+    const y = scrollY;
+    $app.innerHTML = html;
+    window.scrollTo(0, keep ? y : 0);
+    document.title = (sec ? (NAV.find(n => n[0] === sec) || ['', ''])[1] + ' · ' : '') + '李濬荣图片站';
+  }
+  addEventListener('hashchange', () => route());
+  route();
+})();
+</script>
+</body>
+</html>
