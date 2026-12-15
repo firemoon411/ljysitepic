@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>加照片 · 李濬荣图片站</title>
+<meta name="claude:search" content="李濬荣图片站的加照片小工具。选一张照片，填日期、谁发的、标签和说明，页面自动生成要粘贴进 data.js 的一行，并给出上传和编辑的 GitHub 链接。白底黑字配珊瑚红的表单。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Archivo:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121014);--ink:light-dark(#141216,#f3eff2);--mute:light-dark(#6d6670,#a59fa8);--line:light-dark(#e6e1e4,#2d2830);--acc:light-dark(#e2384f,#ff5a6e);--soft:light-dark(#fdecef,#2a171c);--card:light-dark(#faf8f9,#1a171c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans SC",system-ui,sans-serif;margin:0;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(5vw,16px,env(safe-area-inset-left,0px)) 64px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:20px;border-bottom:2px solid var(--ink)}
+.back{font-weight:700;text-decoration:none}.back:hover{color:var(--acc)}
+h1{font-size:clamp(36px,6vw,56px);font-weight:900;letter-spacing:-.02em;line-height:1;margin:32px 0 8px}
+.sub{color:var(--mute);margin:0 0 24px}
+.form{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:24px;align-items:start}
+.fields{display:grid;gap:18px}
+label,.lb{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.hint{font-weight:400;color:var(--mute);font-size:13px;margin-left:6px}
+input[type=text],input[type=date],select{width:100%;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px "Noto Sans SC",sans-serif}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-color:var(--ink)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.chip{min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:500 15px "Noto Sans SC",sans-serif;cursor:pointer}
+.seg button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.pic{aspect-ratio:1;border:1.5px dashed var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mute);font-size:14px;overflow:hidden;background:var(--card);cursor:pointer;position:relative}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.picinfo{font-size:13px;color:var(--mute);margin-top:6px;word-break:break-all}
+.out{margin-top:32px;border-top:2px solid var(--ink);padding-top:24px}
+.step{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.n{font:800 28px/1 Archivo,sans-serif;color:var(--acc)}
+.step h3{margin:0 0 6px;font-size:17px}
+.step p{margin:4px 0;color:var(--mute);font-size:14px}
+code,.code{font:14px/1.5 ui-monospace,Menlo,monospace;background:var(--card);border:1px solid var(--line);border-radius:8px}
+code{padding:1px 6px}
+.code{display:block;padding:12px;white-space:pre-wrap;word-break:break-all;color:var(--ink);margin:8px 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:999px;background:var(--bg);color:var(--ink);font:500 15px "Noto Sans SC",sans-serif;text-decoration:none;cursor:pointer;margin:4px 6px 4px 0}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.warn{color:var(--acc);font-size:14px;margin:6px 0 0}
+.ok{color:var(--mute);font-size:14px;margin:6px 0 0}
+@media(max-width:640px){.form{grid-template-columns:minmax(0,1fr)}.form .side{order:-1;max-width:220px}.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="index.html">← <b>李濬荣</b> 图片站</a><span style="color:var(--mute);font-size:14px">加照片小工具</span></div>
+  <h1>加一张照片</h1>
+  <p class="sub">填好下面的内容，这里会生成要粘贴进 data.js 的那一行，再照着三步做就行。</p>
+
+  <div class="form">
+    <div class="fields">
+      <div class="row">
+        <div><label for="date">日期</label><input type="date" id="date"></div>
+        <div><label for="ext">照片格式<span class="hint">选了照片会自动填</span></label><select id="ext"><option>jpg</option><option>jpeg</option><option>png</option><option>webp</option></select></div>
+      </div>
+      <div><span class="lb">谁发的</span><div class="seg" id="by"></div></div>
+      <div><label for="from">发在哪 / 是谁<span class="hint">本人一般写 X</span></label><input type="text" id="from" value="X"></div>
+      <div><span class="lb">标签<span class="hint">点选，可多选；也可以在下面输入新标签，用空格隔开</span></span><div class="tags" id="tags"></div><input type="text" id="newtags" placeholder="例如：眼镜 帽子"></div>
+      <div><label for="cap">一句话说明</label><input type="text" id="cap" placeholder="例如：车里自拍"></div>
+    </div>
+    <div class="side">
+      <span class="lb">照片<span class="hint">可选，只用来预览和读格式</span></span>
+      <div class="pic" id="pic"><span id="picph">点这里选照片</span><input type="file" id="file" accept="image/*" aria-label="选择照片"></div>
+      <div class="picinfo" id="picinfo"></div>
+    </div>
+  </div>
+
+  <div class="out">
+    <div class="step"><span class="n">1</span><div>
+      <h3>把照片改名，上传到 photos/<span id="yr">2025</span></h3>
+      <p>文件名要改成：</p>
+      <span class="code" id="fname"></span>
+      <button class="btn" data-copy="fname">复制文件名</button>
+      <a class="btn" id="uplink" target="_blank" rel="noopener">打开上传页面 →</a>
+      <p>上传页面里把照片拖进去，然后点绿色的「Commit changes」。</p>
+    </div></div>
+    <div class="step"><span class="n">2</span><div>
+      <h3>复制这一行</h3>
+      <span class="code" id="line"></span>
+      <button class="btn pri" data-copy="line">复制这一行</button>
+      <p class="warn" id="dup" hidden></p>
+      <p class="ok" id="copied" hidden>已复制</p>
+    </div></div>
+    <div class="step"><span class="n">3</span><div>
+      <h3>粘贴进 data.js</h3>
+      <a class="btn" href="https://github.com/firemoon411/ljysitepic/edit/main/data.js" target="_blank" rel="noopener">打开 data.js 编辑页 →</a>
+      <p>拉到最下面，在最后一行 <code>];</code> 的上面另起一行，把复制的内容粘贴进去，然后点绿色的「Commit changes…」。</p>
+      <p>改完一两分钟后，网站上就能看到。</p>
+    </div></div>
+  </div>
+</div>
+<script src="data.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const BY = ['本人', '好友', '官方', '媒体', '粉丝'];
+  let by = '本人';
+  const sel = new Set();
+  const known = [...new Set([...(typeof TAG_PRESET !== 'undefined' ? TAG_PRESET : []), ...PHOTOS.flatMap(p => p.tags || [])])];
+  const ids = new Set(PHOTOS.map(p => p.id)), srcs = new Set(PHOTOS.map(p => p.src));
+  const today = new Date();
+  $('date').value = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  $('by').innerHTML = BY.map(b => `<button type="button" data-b="${b}" aria-pressed="${b === by}">${b}</button>`).join('');
+  $('by').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; by = b.dataset.b; $('by').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); if (by !== '本人' && $('from').value === 'X') $('from').value = ''; if (by === '本人' && !$('from').value) $('from').value = 'X'; draw(); });
+  const drawTags = () => { $('tags').innerHTML = known.map(t => `<button type="button" class="chip" data-t="${t.replace(/"/g, '')}" aria-pressed="${sel.has(t)}">${t.replace(/</g, '&lt;')}</button>`).join(''); };
+  drawTags();
+  $('tags').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const t = b.dataset.t; sel.has(t) ? sel.delete(t) : sel.add(t); b.setAttribute('aria-pressed', sel.has(t)); draw(); });
+  $('file').addEventListener('change', () => {
+    const f = $('file').files[0]; if (!f) return;
+    const ext = (f.name.split('.').pop() || 'jpg').toLowerCase();
+    if ([...$('ext').options].some(o => o.value === ext)) $('ext').value = ext;
+    $('pic').querySelector('img')?.remove(); $('picph').hidden = true;
+    const im = new Image(); im.src = URL.createObjectURL(f); $('pic').prepend(im);
+    $('picinfo').textContent = `${f.name} · ${(f.size / 1048576).toFixed(1)} MB${f.size > 2 * 1048576 ? '（有点大，最好先压缩到 2 MB 以内）' : ''}`;
+    draw();
+  });
+  ['date', 'ext', 'from', 'newtags', 'cap'].forEach(id => $(id).addEventListener('input', draw));
+  const q = s => JSON.stringify(s);
+  function draw() {
+    const d = $('date').value || '2025-01-01', y = d.slice(0, 4), dd = d.replace(/-/g, ''), ext = $('ext').value;
+    let n = 1, id = 'x' + dd, name = `x-${dd}.${ext}`;
+    while (ids.has(id) || srcs.has(`photos/${y}/${name}`) || [...srcs].some(s => s.startsWith(`photos/${y}/x-${dd}${n > 1 ? '-' + n : ''}.`))) { n++; id = `x${dd}_${n}`; name = `x-${dd}-${n}.${ext}`; }
+    const tags = [...sel, ...$('newtags').value.split(/[\s,，、]+/).filter(Boolean)];
+    const uniq = [...new Set(tags)];
+    $('yr').textContent = y;
+    $('fname').textContent = name;
+    $('uplink').href = `https://github.com/firemoon411/ljysitepic/upload/main/photos/${y}`;
+    const from = $('from').value.trim();
+    $('line').textContent = `  {id: ${q(id)}, src: ${q(`photos/${y}/${name}`)}, date: ${q(d)}, by: ${q(by)}${from ? `, from: ${q(from)}` : ''}, tags: [${uniq.map(q).join(', ')}], cap: ${q($('cap').value.trim())}},`;
+    $('dup').hidden = n === 1;
+    $('dup').textContent = n > 1 ? `这一天已经有 ${n - 1} 张照片了，所以编号自动改成了第 ${n} 张。` : '';
+  }
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('[data-copy]'); if (!b) return;
+    try { await navigator.clipboard.writeText($(b.dataset.copy).textContent); $('copied').hidden = false; $('copied').textContent = b.dataset.copy === 'line' ? '已复制这一行' : '已复制文件名'; setTimeout(() => $('copied').hidden = true, 2000); }
+    catch { const r = document.createRange(); r.selectNodeContents($(b.dataset.copy)); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  });
+  draw();
+}
+</script>
+</body>
+</html>
