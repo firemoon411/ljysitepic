@@ -311,7 +311,7 @@ h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing
     const yrs = new Set(PHOTOS.map(p => p.date.slice(0, 4)));
     const albN = ALBUMS.filter(a => count('album', a.id)).length, roN = ROLES.filter(r => count('role', r.id)).length, acN = ACTS.filter(a => count('act', a.id)).length;
     return `<header><div class="wrap"><div class="name"><h1>李濬荣</h1><div class="alt"><span class="ko">이준영</span><span class="en">LEE JUN-YOUNG</span><span class="born">图片站</span></div></div>
-      <p class="intro">共 <b>${PHOTOS.length}</b> 张图片 · <b>${tagList.length}</b> 个标签 · 覆盖 <b>${yrs.size}</b> 个年份</p>
+      <p class="intro">共 <b>${PHOTOS.length}</b> 张图片 · <b>${tagList.length}</b> 个标签 · 覆盖 <b>${yrs.size}</b> 个年份 · <a href="add.html" style="color:var(--acc);font-weight:700">＋ 加照片</a></p>
       ${hasSample ? '<p class="note">现在显示的是示例占位图，等你提供真实图片后替换</p>' : ''}</div></header>
       <section class="wrap works" aria-label="浏览方式">
         ${card('#cal', '按日历', `${FIRST}–${LAST}`, '', '年 → 月 → 日，看每一天的图片', PHOTOS.slice().reverse(), true)}
