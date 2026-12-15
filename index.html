@@ -107,6 +107,11 @@ h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing
 .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;padding-block:20px 48px}
 .pcap{font-size:14px;margin-top:6px;line-height:1.4}.pcap span{display:block;color:var(--mute);font:500 13px Archivo,sans-serif}
 .empty{color:var(--mute);padding:32px 0 48px}
+/* 小类 */
+.parts{display:flex;flex-wrap:wrap;gap:8px;padding-top:20px}
+.parts button{min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:999px;background:var(--bg);cursor:pointer;font-size:15px;font-weight:700}
+.parts button small{font:500 13px Archivo,sans-serif;opacity:.6;margin-left:2px}
+.parts button:hover{background:var(--card)}.parts button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.parts button.z{border-color:var(--line);color:var(--mute);font-weight:500}
 /* 标签筛选 */
 .tagbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-top:20px}
 .tagbar .tlb{font-size:14px;color:var(--mute);margin-right:4px}
@@ -210,9 +215,9 @@ h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing
   const img = (p, big) => p.src ? `<img src="${esc(p.src)}" alt="${esc(p.cap || dot(p.date))}"${big ? '' : ' loading="lazy"'}>` : fake(p);
   const thumb = (p, list) => `<button class="th" data-pid="${p.id}" data-list="${list}" aria-label="${esc(p.cap || '图片')} ${dot(p.date)}">${img(p)}</button>`;
   const linkOf = p => [
-    p.album && AL[p.album] ? `<a class="lk al" href="#album/${p.album}">专辑 · ${esc(AL[p.album].name)}</a>` : '',
-    p.role && RO[p.role] ? `<a class="lk ro" href="#role/${p.role}">${esc(RO[p.role].role)} · 《${esc(RO[p.role].work)}》</a>` : '',
-    p.act && AC[p.act] ? `<a class="lk ac" href="#act/${p.act}">${esc(AC[p.act].sub || AC[p.act].type)} · ${esc(AC[p.act].title)}</a>` : ''
+    p.album && AL[p.album] ? `<a class="lk al" href="#album/${p.album}">专辑 · ${esc(AL[p.album].name)}${p.part ? ' · ' + esc(p.part) : ''}</a>` : '',
+    p.role && RO[p.role] ? `<a class="lk ro" href="#role/${p.role}">${esc(RO[p.role].role)} · 《${esc(RO[p.role].work)}》${p.part ? ' · ' + esc(p.part) : ''}</a>` : '',
+    p.act && AC[p.act] ? `<a class="lk ac" href="#act/${p.act}">${esc(AC[p.act].sub || AC[p.act].type)} · ${esc(AC[p.act].title)}${p.part ? ' · ' + esc(p.part) : ''}</a>` : ''
   ].join('');
 
   const NAV = [['cal', '日历'], ['album', '专辑'], ['role', '角色'], ['act', '活动 · 采访 · 杂志'], ['tag', '标签']];
@@ -220,22 +225,26 @@ h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing
 
   // ---------- 图片网格 + 标签筛选 ----------
   // 每个网格有一个 key；筛选状态记在 FILTER[key]，多个标签同时选中 = 都要有
-  const LISTS = {}, FILTER = {};
+  const LISTS = {}, FILTER = {}, PART = {}, PARTS = {};
   function gallery(key, list, opt = {}) {
-    LISTS[key] = list; FILTER[key] = FILTER[key] || new Set();
+    LISTS[key] = list; FILTER[key] = FILTER[key] || new Set(); PARTS[key] = opt.parts || null; PART[key] = PART[key] || '全部';
     const tc = {}; list.forEach(p => (p.tags || []).forEach(t => tc[t] = (tc[t] || 0) + 1));
     const tags = Object.entries(tc).sort((a, b) => b[1] - a[1]);
     const bar = !opt.noTags && tags.length > 1 ? `<div class="tagbar" data-gal="${key}"><span class="tlb">按标签筛选</span>${tags.map(([t, n]) => `<button class="chip" data-tag="${esc(t)}" aria-pressed="${FILTER[key].has(t)}">${esc(t)} <small>${n}</small></button>`).join('')}<button class="chip clr" data-clear>清除</button></div>` : '';
-    return `${bar}<div class="photos" id="g-${key}">${gridHTML(key)}</div>`;
+    const parts = opt.parts ? `<div class="parts" data-part="${key}">${partBtns(key)}</div>` : '';
+    return `${parts}${bar}<div class="photos" id="g-${key}">${gridHTML(key)}</div>`;
   }
-  function shown(key) { const f = FILTER[key]; return LISTS[key].filter(p => [...f].every(t => (p.tags || []).includes(t))); }
+  function partBtns(key) { const l = LISTS[key], ps = PARTS[key]; const other = l.filter(p => !ps.includes(p.part)).length; return ['全部', ...ps, ...(other ? ['未分类'] : [])].map(t => { const n = t === '全部' ? l.length : t === '未分类' ? other : l.filter(p => p.part === t).length; return `<button data-p="${esc(t)}" aria-pressed="${PART[key] === t}"${n ? '' : ' class="z"'}>${esc(t)} <small>${n}</small></button>`; }).join(''); }
+  function shown(key) { const f = FILTER[key], pt = PART[key], ps = PARTS[key]; return LISTS[key].filter(p => [...f].every(t => (p.tags || []).includes(t)) && (!ps || pt === '全部' || (pt === '未分类' ? !ps.includes(p.part) : p.part === pt))); }
   function gridHTML(key) {
     const l = shown(key);
     if (!LISTS[key].length) return `<p class="empty">这里还没有图片。在 data.js 的 PHOTOS 里加一行就会出现。</p>`;
     if (!l.length) return `<p class="empty">没有同时带这些标签的图片。</p>`;
-    return l.map(p => `<div>${thumb(p, key)}<div class="pcap">${esc(p.cap || '')}<span>${dot(p.date)}</span></div></div>`).join('');
+    return l.map(p => `<div>${thumb(p, key)}<div class="pcap">${esc(p.cap || '')}<span>${dot(p.date)}${p.part ? ' · ' + esc(p.part) : ''}</span></div></div>`).join('');
   }
   $app.addEventListener('click', e => {
+    const pb = e.target.closest('[data-part] button');
+    if (pb) { const key = pb.parentElement.dataset.part; PART[key] = pb.dataset.p; pb.parentElement.innerHTML = partBtns(key); document.getElementById('g-' + key).innerHTML = gridHTML(key); return; }
     const chip = e.target.closest('[data-gal] .chip');
     if (chip) {
       const key = chip.parentElement.dataset.gal, f = FILTER[key];
@@ -359,7 +368,7 @@ h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing
   function album(id) {
     const a = AL[id]; if (!a) return notFound();
     const ps = PHOTOS.filter(p => p.album === id);
-    return `<div class="wrap">${top('album', ['#album', '<b>专辑</b> 全部'])}<div class="dhead"><div class="cv">${a.cover ? `<img src="${esc(a.cover)}" alt="">` : `<b>${esc(a.name)}</b>`}</div><div><div class="dk"><span class="lk al">${esc(a.era)}</span>${a.kind ? `<span class="lk al">${esc(a.kind)}</span>` : ''}</div><h2 class="dt">${esc(a.name)}</h2><p class="dm">${esc(a.date)} 发行 · ${ps.length} 张图片</p></div></div>${gallery('al' + id, ps)}</div>`;
+    return `<div class="wrap">${top('album', ['#album', '<b>专辑</b> 全部'])}<div class="dhead"><div class="cv">${a.cover ? `<img src="${esc(a.cover)}" alt="">` : `<b>${esc(a.name)}</b>`}</div><div><div class="dk"><span class="lk al">${esc(a.era)}</span>${a.kind ? `<span class="lk al">${esc(a.kind)}</span>` : ''}</div><h2 class="dt">${esc(a.name)}</h2><p class="dm">${esc(a.date)} 发行 · ${ps.length} 张图片</p></div></div>${gallery('al' + id, ps, {parts: SUBS.album})}</div>`;
   }
 
   // ---------- 角色 ----------
@@ -374,7 +383,7 @@ h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing
   function role(id) {
     const r = RO[id]; if (!r) return notFound();
     const ps = PHOTOS.filter(p => p.role === id);
-    return `<div class="wrap">${top('role', ['#role', '<b>角色</b> 全部'])}<div class="dhead ro"><div class="cv">${r.img ? `<img src="${esc(r.img)}" alt="">` : `<b>${esc(r.role || '?')}</b>`}</div><div><div class="dk"><span class="lk ro">${esc(r.type)}</span><span class="lk ro">${esc(r.workEn)}</span></div><h2 class="dt">${esc(r.role || '角色未公开')}</h2><p class="dm">《${esc(r.work)}》· ${esc(r.date)} · ${ps.length} 张图片</p></div></div>${gallery('ro' + id, ps)}</div>`;
+    return `<div class="wrap">${top('role', ['#role', '<b>角色</b> 全部'])}<div class="dhead ro"><div class="cv">${r.img ? `<img src="${esc(r.img)}" alt="">` : `<b>${esc(r.role || '?')}</b>`}</div><div><div class="dk"><span class="lk ro">${esc(r.type)}</span><span class="lk ro">${esc(r.workEn)}</span></div><h2 class="dt">${esc(r.role || '角色未公开')}</h2><p class="dm">《${esc(r.work)}》· ${esc(r.date)} · ${ps.length} 张图片</p></div></div>${gallery('ro' + id, ps, {parts: SUBS.role})}</div>`;
   }
 
   // ---------- 活动 / 采访 / 杂志 ----------
@@ -392,7 +401,7 @@ h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing
     const a = AC[id]; if (!a) return notFound();
     const ps = PHOTOS.filter(p => p.act === id);
     const days = a.dates.length > 1 ? `<div class="dlinks">${a.dates.map(d => `<a class="chip" href="#cal/${d}">${dot(d).slice(5)}</a>`).join('')}</div>` : '';
-    return `<div class="wrap">${top('act', ['#act', '<b>活动 · 采访 · 杂志</b> 全部'])}<div class="mhero" style="border-bottom:2px solid var(--ink)"><div><div class="dk"><span class="lk ac">${esc(a.type)}</span>${a.sub ? `<span class="lk ac">${esc(a.sub)}</span>` : ''}</div><h2 class="dt">${esc(a.title)}</h2><p class="dm">${range(a)}${a.note ? ' · ' + esc(a.note) : ''} · ${ps.length} 张图片</p>${days}</div></div>${gallery('ac' + id, ps)}</div>`;
+    return `<div class="wrap">${top('act', ['#act', '<b>活动 · 采访 · 杂志</b> 全部'])}<div class="mhero" style="border-bottom:2px solid var(--ink)"><div><div class="dk"><span class="lk ac">${esc(a.type)}</span>${a.sub ? `<span class="lk ac">${esc(a.sub)}</span>` : ''}</div><h2 class="dt">${esc(a.title)}</h2><p class="dm">${range(a)}${a.note ? ' · ' + esc(a.note) : ''} · ${ps.length} 张图片</p>${days}</div></div>${gallery('ac' + id, ps, {parts: SUBS.act})}</div>`;
   }
 
   // ---------- 标签 ----------
