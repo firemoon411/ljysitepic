@@ -429,9 +429,15 @@ h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing
   }
 
   // ---------- 全部图片 ----------
+  let allYear = '全部', allOrder = 'desc';
   function all() {
-    const ps = PHOTOS.slice().reverse();
-    return `<div class="wrap">${top('', ['#', '<b>李濬荣</b> 图片站'])}<div class="mhero" style="border-bottom:2px solid var(--ink)"><div><h2 class="mtitle">全部图片</h2><p class="msub">共 ${ps.length} 张，按日期从新到旧</p></div></div>${gallery('all', ps)}</div>`;
+    const yrs = [...new Set(PHOTOS.map(p => p.date.slice(0, 4)))].sort().reverse();
+    let ps = PHOTOS.filter(p => allYear === '全部' || p.date.startsWith(allYear));
+    if (allOrder === 'desc') ps = ps.slice().sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+    const yb = ['全部', ...yrs].map(y => `<button data-ay="${y}" aria-pressed="${y === allYear}">${y} <small style="opacity:.6">${y === '全部' ? PHOTOS.length : PHOTOS.filter(p => p.date.startsWith(y)).length}</small></button>`).join('');
+    const ob = [['desc', '从新到旧'], ['asc', '从旧到新']].map(([k, t]) => `<button data-ao="${k}" aria-pressed="${k === allOrder}">${t}</button>`).join('');
+    return `<div class="wrap">${top('', ['#', '<b>李濬荣</b> 图片站'])}<div class="mhero"><div><h2 class="mtitle">全部图片</h2><p class="msub">${allYear === '全部' ? '' : allYear + ' 年 · '}${ps.length} 张，按日期${allOrder === 'desc' ? '从新到旧' : '从旧到新'}</p></div></div>
+      <nav class="pills" data-pills="all" style="border-bottom:0;padding-bottom:12px">${yb}</nav><nav class="pills" data-pills="all">${ob}</nav>${gallery('all', ps)}</div>`;
   }
   function notFound() { return `<div class="wrap">${top('')}<p class="empty">找不到这个页面。<a href="#">回首页</a></p></div>`; }
 
@@ -441,6 +447,8 @@ h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing
     if (b.dataset.to) return document.getElementById('era-' + b.dataset.to).scrollIntoView({behavior: 'smooth'});
     if (b.dataset.rt) { roleType = b.dataset.rt; route(true); }
     if (b.dataset.at) { actType = b.dataset.at; route(true); }
+    if (b.dataset.ay) { allYear = b.dataset.ay; route(true); }
+    if (b.dataset.ao) { allOrder = b.dataset.ao; route(true); }
   });
   $app.addEventListener('change', e => { const c = e.target.closest('[data-only]'); if (c) { onlyHas[c.dataset.only] = c.checked; route(true); } });
 
