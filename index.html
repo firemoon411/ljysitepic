@@ -119,6 +119,7 @@ h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing
 .chip small{font:500 12px Archivo,sans-serif;color:var(--mute)}
 .chip:hover{border-color:var(--acc);color:var(--acc)}
 .chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}.chip[aria-pressed=true] small{color:#fff}
+.chip.z{color:var(--mute);border-style:dashed}
 .chip.clr{border-style:dashed;color:var(--mute)}
 .cloud{display:flex;flex-wrap:wrap;gap:8px;padding-block:20px 48px}
 .cloud .chip{min-height:40px;font-size:16px;padding:0 16px}
@@ -207,6 +208,7 @@ h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing
   const count = (key, id) => PHOTOS.filter(p => p[key] === id).length;
   const TAGS = {}; PHOTOS.forEach(p => (p.tags || []).forEach(t => TAGS[t] = (TAGS[t] || 0) + 1));
   const tagList = Object.entries(TAGS).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh'));
+  const allTags = [...tagList, ...(typeof TAG_PRESET === 'undefined' ? [] : TAG_PRESET).filter(t => !TAGS[t]).map(t => [t, 0])];
   const hasSample = PHOTOS.some(p => p.sample);
   // 占位图颜色：按 id 变一点，免得一片一样
   const HUES = [['var(--soft)', 'var(--bg)'], ['var(--blubg)', 'var(--bg)'], ['var(--orgbg)', 'var(--bg)'], ['var(--purbg)', 'var(--bg)']];
@@ -406,7 +408,7 @@ h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing
 
   // ---------- 标签 ----------
   function tags() {
-    return `<div class="wrap">${top('tag')}<div class="mhero"><div><h2 class="mtitle">全部标签</h2><p class="msub">每张图片可以打多个标签；点标签看所有带这个标签的图片</p></div></div><div class="cloud" style="border-top:2px solid var(--ink)">${tagList.map(([t, n]) => `<a class="chip" href="#tag/${encodeURIComponent(t)}">${esc(t)} <small>${n}</small></a>`).join('') || '<p class="empty">还没有标签。</p>'}</div></div>`;
+    return `<div class="wrap">${top('tag')}<div class="mhero"><div><h2 class="mtitle">全部标签</h2><p class="msub">标签记造型和场景，每张图片可以打多个；点标签看所有带这个标签的图片</p></div></div><div class="cloud" style="border-top:2px solid var(--ink)">${allTags.map(([t, n]) => `<a class="chip${n ? '' : ' z'}" href="#tag/${encodeURIComponent(t)}">${esc(t)} <small>${n}</small></a>`).join('') || '<p class="empty">还没有标签。</p>'}</div></div>`;
   }
   function tag(t) {
     const ps = PHOTOS.filter(p => (p.tags || []).includes(t));

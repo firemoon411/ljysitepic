@@ -8,14 +8,14 @@
 3. **出演角色**：电视剧、电影、音乐剧角色
 4. **活动 · 采访 · 杂志**：演唱会、见面会、签售会、发布会、颁奖典礼、采访、杂志
 
-每张图片可以打多个标签，各页面都能按标签筛选，也有单独的标签页。
+每张图片可以打多个标签（只记造型和场景，如 眼镜、帽子、西装；常用标签在 `data.js` 的 `TAG_PRESET`），各页面都能按标签筛选，也有单独的标签页。
 
 ## 怎么加图片
 1. 把图片放进 `photos/`（建议按年份分文件夹，比如 `photos/2025/`）
 2. 打开 `data.js`，在 `PHOTOS` 里加一行：
 
 ```js
-{id: "p0001", src: "photos/2025/last-dance-01.webp", date: "2025-09-22", album: "last-dance", part: "概念照", tags: ["官方照", "黑发"], cap: "Last Dance 概念照"},
+{id: "p0001", src: "photos/2025/last-dance-01.webp", date: "2025-09-22", album: "last-dance", part: "概念照", tags: ["黑发", "眼镜"], cap: "Last Dance 概念照"},
 ```
 
 - `album` / `role` / `act` 填 `ALBUMS` / `ROLES` / `ACTS` 里的 id，可以都不填
