@@ -190,7 +190,7 @@ const ACTS = [
 // cap：一句话说明；source：原帖或出处链接（可选）
 // 常用标签：标签页会一直显示这些（没有图片的显示灰色）；图片里写了别的标签也会自动出现
 // 标签只记造型和场景，图片类型用小类 part
-const TAG_PRESET = ["眼镜", "帽子", "西装", "校服", "黑发", "舞台", "红毯", "自拍"];
+const TAG_PRESET = ["眼镜", "帽子", "画画", "西装", "校服", "黑发", "舞台", "红毯", "自拍"];
 
 // 小类列表：专辑 / 角色 / 活动详情页里按这个顺序显示
 const SUBS = {
@@ -202,5 +202,8 @@ const SUBS = {
 const PHOTOS = [
   // ---- 本人 X 照片（2026-12-15 起用户提供，日期由用户提供，或按帖子 ID 换算成韩国时间）----
   {id: "x20260209", src: "photos/2026/x-20260209.webp", date: "2026-02-09", by: "本人", from: "X", tags: [], cap: "X 发帖（风景）"},
-  {id: "x20260302", src: "photos/2026/x-20260302.webp", date: "2026-03-02", by: "本人", from: "X", tags: ["自拍"], cap: "X 发帖（没有配文）", source: "https://x.com/1ee_Jun_Yxxng/status/2028414944866374063"}
+  {id: "x20260302", src: "photos/2026/x-20260302.webp", date: "2026-03-02", by: "本人", from: "X", tags: ["自拍"], cap: "X 发帖（没有配文）", source: "https://x.com/1ee_Jun_Yxxng/status/2028414944866374063"},
+  {id: "x20260121", src: "photos/2026/x-20260121.webp", date: "2026-01-21", by: "本人", from: "X", tags: [], cap: "生日蛋糕"},
+  {id: "x20260113", src: "photos/2026/x-20260113.webp", date: "2026-01-13", by: "本人", from: "X", tags: ["西装"], cap: "后台候场（白色西装）"},
+  {id: "x20260101", src: "photos/2026/x-20260101.webp", date: "2026-01-01", by: "本人", from: "X", tags: ["画画"], cap: "新年手绘（马年手账）"}
 ];
