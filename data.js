@@ -208,5 +208,7 @@ const PHOTOS = [
   {id: "x20260101", src: "photos/2026/x-20260101.webp", date: "2026-01-01", by: "本人", from: "X", tags: ["画画"], cap: "新年手绘（马年手账）"},
   {id: "x20251208", src: "photos/2025/x-20251208.webp", date: "2025-12-08", by: "本人", from: "X", tags: [], cap: "拍摄现场（黑白）"},
   {id: "x20251028", src: "photos/2025/x-20251028.webp", date: "2025-10-28", by: "本人", from: "X", tags: [], cap: "摄影棚里比耶"},
-  {id: "x20251006", src: "photos/2025/x-20251006.webp", date: "2025-10-06", by: "本人", from: "X", tags: [], cap: "中秋节（饭桌上拿着手机）"}
+  {id: "x20251006", src: "photos/2025/x-20251006.webp", date: "2025-10-06", by: "本人", from: "X", tags: [], cap: "中秋节（饭桌上拿着手机）"},
+  {id: "x20250928", src: "photos/2025/x-20250928.webp", date: "2025-09-28", by: "本人", from: "X", tags: ["自拍"], cap: "躺着比耶自拍"},
+  {id: "x20250928_2", src: "photos/2025/x-20250928-2.webp", date: "2025-09-28", by: "本人", from: "X", tags: ["自拍"], cap: "车里自拍"}
 ];
