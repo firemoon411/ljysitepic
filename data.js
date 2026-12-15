@@ -185,7 +185,9 @@ const ACTS = [
 // part：小类。专辑：概念照 / 打歌舞台 / 签售 / 幕后花絮；角色：剧照 / 海报 / 片场花絮 / 宣传照；
 //      活动：现场 / 后台 / 官方照 / 媒体照片（小类列表在下面 SUBS 里改）
 // tags：标签，只记造型和场景（眼镜、帽子、西装……），可以写多个，页面会自动汇总成筛选按钮
-// cap：一句话说明；source：出处链接（可选）
+// by：谁发的，"本人" 或 "别人"
+// from：发在哪 / 谁发的（本人填平台，如 "X"、"Instagram"；别人填账号或媒体名，如 "MBC 官方"、"Newsen"）
+// cap：一句话说明；source：原帖或出处链接（可选）
 // sample: true 表示示例数据，加了真实图片后删掉这些示例行
 // 常用标签：标签页会一直显示这些（没有图片的显示灰色）；图片里写了别的标签也会自动出现
 // 标签只记造型和场景，图片类型用小类 part
@@ -199,34 +201,34 @@ const SUBS = {
 };
 
 const PHOTOS = [
-  {id: "s001", src: "", date: "2014-06-02", album: "mono-scandal", part: "概念照", tags: [], cap: "出道专辑概念照", sample: true},
-  {id: "s002", src: "", date: "2014-06-05", album: "mono-scandal", part: "打歌舞台", tags: ["舞台"], cap: "打歌舞台", sample: true},
-  {id: "s003", src: "", date: "2017-10-11", role: "avengers-social-club", part: "剧照", tags: ["校服"], cap: "李秀谦剧照", sample: true},
-  {id: "s004", src: "", date: "2017-10-12", role: "avengers-social-club", part: "剧照", tags: ["校服"], cap: "第 2 集剧照", sample: true},
-  {id: "s005", src: "", date: "2018-04-07", album: "boyhood", part: "概念照", tags: [], cap: "UNB 出道概念照", sample: true},
-  {id: "s006", src: "", date: "2018-07-01", act: "a201807011", part: "现场", tags: ["舞台"], cap: "Fan-Con 现场", sample: true},
-  {id: "s007", src: "", date: "2018-12-30", act: "a201812301", part: "媒体照片", tags: ["红毯", "西装"], cap: "MBC 演技大赏", sample: true},
-  {id: "s008", src: "", date: "2019-12-05", album: "gallery", part: "概念照", tags: [], cap: "Gallery 概念照", sample: true},
-  {id: "s009", src: "", date: "2019-12-05", album: "gallery", part: "打歌舞台", tags: ["舞台"], cap: "Showcase", sample: true},
-  {id: "s010", src: "", date: "2021-11-07", role: "let-me-be-your-knight", part: "剧照", tags: ["舞台"], cap: "LUNA 舞台剧照", sample: true},
-  {id: "s011", src: "", date: "2021-11-04", act: "a202111041", part: "媒体照片", tags: ["西装"], cap: "制作发表会", sample: true},
-  {id: "s012", src: "", date: "2025-02-12", act: "a202502121", part: "媒体照片", tags: ["西装"], cap: "Melo Movie 制作发表会", sample: true},
-  {id: "s013", src: "", date: "2025-02-14", role: "melo-movie", part: "剧照", tags: [], cap: "洪始俊剧照", sample: true},
-  {id: "s014", src: "", date: "2025-03-07", role: "when-life-gives-you-tangerines", part: "剧照", tags: ["古装造型"], cap: "朴英凡剧照", sample: true},
-  {id: "s015", src: "", date: "2025-04-25", role: "weak-hero-class-2", part: "剧照", tags: ["校服"], cap: "金成帝剧照", sample: true},
-  {id: "s016", src: "", date: "2025-04-25", role: "weak-hero-class-2", part: "海报", tags: [], cap: "角色海报", sample: true},
-  {id: "s017", src: "", date: "2025-05-10", act: "a202505101", part: "现场", tags: ["帽子"], cap: "东京见面会", sample: true},
-  {id: "s018", src: "", date: "2025-06-10", act: "i-sample-2", part: "媒体照片", tags: [], cap: "采访照", sample: true},
-  {id: "s019", src: "", date: "2025-07-19", act: "a202507191", part: "现场", tags: [], cap: "首尔见面会 Day 1", sample: true},
-  {id: "s020", src: "", date: "2025-07-20", act: "a202507191", part: "现场", tags: ["自拍", "帽子"], cap: "首尔见面会 Day 2", sample: true},
-  {id: "s021", src: "", date: "2025-09-20", act: "m-sample-1", part: "官方照", tags: ["西装"], cap: "杂志封面", sample: true},
-  {id: "s022", src: "", date: "2025-09-20", act: "m-sample-1", part: "官方照", tags: [], cap: "杂志内页", sample: true},
-  {id: "s023", src: "", date: "2025-09-22", album: "last-dance", part: "概念照", tags: [], cap: "Last Dance 概念照 1", sample: true},
-  {id: "s024", src: "", date: "2025-09-22", album: "last-dance", part: "概念照", tags: ["黑发"], cap: "Last Dance 概念照 2", sample: true},
-  {id: "s025", src: "", date: "2025-09-23", act: "i-sample-1", part: "媒体照片", tags: ["眼镜"], cap: "回归采访", sample: true},
-  {id: "s026", src: "", date: "2025-09-26", act: "a202509261", part: "现场", tags: [], cap: "签售会", sample: true},
-  {id: "s027", src: "", date: "2025-12-06", act: "a202512061", part: "媒体照片", tags: ["红毯", "西装"], cap: "AAA 2025 红毯", sample: true},
-  {id: "s028", src: "", date: "2026-05-30", role: "reborn-rookie", part: "剧照", tags: ["西装", "眼镜"], cap: "黄浚炫剧照", sample: true},
-  {id: "s029", src: "", date: "2026-07-21", tags: ["入伍"], cap: "入伍当天", sample: true},
-  {id: "s030", src: "", date: "2026-08-29", role: "four-hands-two-sonatas", part: "剧照", tags: ["钢琴"], cap: "崔正瑶剧照", sample: true}
+  {id: "s001", src: "", date: "2014-06-02", album: "mono-scandal", by: "别人", from: "官方", part: "概念照", tags: [], cap: "出道专辑概念照", sample: true},
+  {id: "s002", src: "", date: "2014-06-05", album: "mono-scandal", by: "别人", from: "官方", part: "打歌舞台", tags: ["舞台"], cap: "打歌舞台", sample: true},
+  {id: "s003", src: "", date: "2017-10-11", role: "avengers-social-club", by: "别人", from: "电视台 / 平台官方", part: "剧照", tags: ["校服"], cap: "李秀谦剧照", sample: true},
+  {id: "s004", src: "", date: "2017-10-12", role: "avengers-social-club", by: "别人", from: "电视台 / 平台官方", part: "剧照", tags: ["校服"], cap: "第 2 集剧照", sample: true},
+  {id: "s005", src: "", date: "2018-04-07", album: "boyhood", by: "别人", from: "官方", part: "概念照", tags: [], cap: "UNB 出道概念照", sample: true},
+  {id: "s006", src: "", date: "2018-07-01", act: "a201807011", by: "别人", from: "粉丝", part: "现场", tags: ["舞台"], cap: "Fan-Con 现场", sample: true},
+  {id: "s007", src: "", date: "2018-12-30", act: "a201812301", by: "别人", from: "媒体", part: "媒体照片", tags: ["红毯", "西装"], cap: "MBC 演技大赏", sample: true},
+  {id: "s008", src: "", date: "2019-12-05", album: "gallery", by: "别人", from: "官方", part: "概念照", tags: [], cap: "Gallery 概念照", sample: true},
+  {id: "s009", src: "", date: "2019-12-05", album: "gallery", by: "别人", from: "官方", part: "打歌舞台", tags: ["舞台"], cap: "Showcase", sample: true},
+  {id: "s010", src: "", date: "2021-11-07", role: "let-me-be-your-knight", by: "别人", from: "电视台 / 平台官方", part: "剧照", tags: ["舞台"], cap: "LUNA 舞台剧照", sample: true},
+  {id: "s011", src: "", date: "2021-11-04", act: "a202111041", by: "别人", from: "媒体", part: "媒体照片", tags: ["西装"], cap: "制作发表会", sample: true},
+  {id: "s012", src: "", date: "2025-02-12", act: "a202502121", by: "别人", from: "媒体", part: "媒体照片", tags: ["西装"], cap: "Melo Movie 制作发表会", sample: true},
+  {id: "s013", src: "", date: "2025-02-14", role: "melo-movie", by: "别人", from: "电视台 / 平台官方", part: "剧照", tags: [], cap: "洪始俊剧照", sample: true},
+  {id: "s014", src: "", date: "2025-03-07", role: "when-life-gives-you-tangerines", by: "别人", from: "电视台 / 平台官方", part: "剧照", tags: ["古装造型"], cap: "朴英凡剧照", sample: true},
+  {id: "s015", src: "", date: "2025-04-25", role: "weak-hero-class-2", by: "别人", from: "电视台 / 平台官方", part: "剧照", tags: ["校服"], cap: "金成帝剧照", sample: true},
+  {id: "s016", src: "", date: "2025-04-25", role: "weak-hero-class-2", by: "别人", from: "电视台 / 平台官方", part: "海报", tags: [], cap: "角色海报", sample: true},
+  {id: "s017", src: "", date: "2025-05-10", act: "a202505101", by: "别人", from: "粉丝", part: "现场", tags: ["帽子"], cap: "东京见面会", sample: true},
+  {id: "s018", src: "", date: "2025-06-10", act: "i-sample-2", by: "别人", from: "媒体", part: "媒体照片", tags: [], cap: "采访照", sample: true},
+  {id: "s019", src: "", date: "2025-07-19", act: "a202507191", by: "别人", from: "粉丝", part: "现场", tags: [], cap: "首尔见面会 Day 1", sample: true},
+  {id: "s020", src: "", date: "2025-07-20", act: "a202507191", by: "本人", from: "X", part: "现场", tags: ["自拍", "帽子"], cap: "首尔见面会 Day 2", sample: true},
+  {id: "s021", src: "", date: "2025-09-20", act: "m-sample-1", by: "别人", from: "杂志官方", part: "官方照", tags: ["西装"], cap: "杂志封面", sample: true},
+  {id: "s022", src: "", date: "2025-09-20", act: "m-sample-1", by: "别人", from: "杂志官方", part: "官方照", tags: [], cap: "杂志内页", sample: true},
+  {id: "s023", src: "", date: "2025-09-22", album: "last-dance", by: "别人", from: "官方", part: "概念照", tags: [], cap: "Last Dance 概念照 1", sample: true},
+  {id: "s024", src: "", date: "2025-09-22", album: "last-dance", by: "别人", from: "官方", part: "概念照", tags: ["黑发"], cap: "Last Dance 概念照 2", sample: true},
+  {id: "s025", src: "", date: "2025-09-23", act: "i-sample-1", by: "别人", from: "媒体", part: "媒体照片", tags: ["眼镜"], cap: "回归采访", sample: true},
+  {id: "s026", src: "", date: "2025-09-26", act: "a202509261", by: "别人", from: "粉丝", part: "现场", tags: [], cap: "签售会", sample: true},
+  {id: "s027", src: "", date: "2025-12-06", act: "a202512061", by: "别人", from: "媒体", part: "媒体照片", tags: ["红毯", "西装"], cap: "AAA 2025 红毯", sample: true},
+  {id: "s028", src: "", date: "2026-05-30", role: "reborn-rookie", by: "别人", from: "电视台 / 平台官方", part: "剧照", tags: ["西装", "眼镜"], cap: "黄浚炫剧照", sample: true},
+  {id: "s029", src: "", date: "2026-07-21", by: "本人", from: "X", tags: ["入伍"], cap: "入伍当天", sample: true},
+  {id: "s030", src: "", date: "2026-08-29", role: "four-hands-two-sonatas", by: "别人", from: "电视台 / 平台官方", part: "剧照", tags: ["钢琴"], cap: "崔正瑶剧照", sample: true}
 ];

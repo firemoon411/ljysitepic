@@ -15,10 +15,11 @@
 2. 打开 `data.js`，在 `PHOTOS` 里加一行：
 
 ```js
-{id: "p0001", src: "photos/2025/last-dance-01.webp", date: "2025-09-22", album: "last-dance", part: "概念照", tags: ["黑发", "眼镜"], cap: "Last Dance 概念照"},
+{id: "p0001", src: "photos/2025/last-dance-01.webp", date: "2025-09-22", album: "last-dance", by: "别人", from: "官方", part: "概念照", tags: ["黑发", "眼镜"], cap: "Last Dance 概念照"},
 ```
 
 - `album` / `role` / `act` 填 `ALBUMS` / `ROLES` / `ACTS` 里的 id，可以都不填
+- `by` 写 "本人" 或 "别人"，`from` 写发在哪或谁发的（如 "X"、"MBC 官方"），`source` 放原帖链接
 - `part` 是小类：专辑分 概念照 / 打歌舞台 / 签售 / 幕后花絮；角色分 剧照 / 海报 / 片场花絮 / 宣传照；活动分 现场 / 后台 / 官方照 / 媒体照片（在 `data.js` 的 `SUBS` 里改）
 - 新的杂志、采访在 `ACTS` 里加一条，`type` 写「杂志」或「采访」
 - 带 `sample: true` 的是示例数据，加了真实图片后删掉

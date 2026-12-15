@@ -109,6 +109,11 @@ h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing
 .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;padding-block:20px 48px}
 .pcap{font-size:14px;margin-top:6px;line-height:1.4}.pcap span{display:block;color:var(--mute);font:500 13px Archivo,sans-serif}
 .empty{color:var(--mute);padding:32px 0 48px}
+/* 谁发的 */
+.th .self{position:absolute;right:6px;top:6px;font-style:normal;font-size:12px;font-weight:700;background:var(--acc);color:#fff;border-radius:4px;padding:0 6px;line-height:20px}
+.byl{display:block;font-size:12px;color:var(--mute)}.byl.me{color:var(--acc);font-weight:700}
+.lk.gy{background:var(--card);color:var(--mute);border:1px solid var(--line)}
+.bys{padding-top:12px}
 /* 小类 */
 .parts{display:flex;flex-wrap:wrap;gap:8px;padding-top:20px}
 .parts button{min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:999px;background:var(--bg);cursor:pointer;font-size:15px;font-weight:700}
@@ -217,7 +222,7 @@ h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing
   const hue = id => HUES[[...id].reduce((s, c) => s + c.charCodeAt(0), 0) % HUES.length];
   const fake = p => { const [h1, h2] = hue(p.id); return `<div class="fake" style="--h1:${h1};--h2:${h2}">${p.sample ? '<i>示例</i>' : ''}<b>${esc(p.cap || '图片')}</b><span>${dot(p.date)}</span></div>`; };
   const img = (p, big) => p.src ? `<img src="${esc(p.src)}" alt="${esc(p.cap || dot(p.date))}"${big ? '' : ' loading="lazy"'}>` : fake(p);
-  const thumb = (p, list) => `<button class="th" data-pid="${p.id}" data-list="${list}" aria-label="${esc(p.cap || '图片')} ${dot(p.date)}">${img(p)}</button>`;
+  const thumb = (p, list) => `<button class="th" data-pid="${p.id}" data-list="${list}" aria-label="${esc(p.cap || '图片')} ${dot(p.date)}">${img(p)}${p.by === '本人' ? '<em class="self">本人</em>' : ''}</button>`;
   const linkOf = p => [
     p.album && AL[p.album] ? `<a class="lk al" href="#album/${p.album}">专辑 · ${esc(AL[p.album].name)}${p.part ? ' · ' + esc(p.part) : ''}</a>` : '',
     p.role && RO[p.role] ? `<a class="lk ro" href="#role/${p.role}">${esc(RO[p.role].role)} · 《${esc(RO[p.role].work)}》${p.part ? ' · ' + esc(p.part) : ''}</a>` : '',
@@ -229,24 +234,29 @@ h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing
 
   // ---------- 图片网格 + 标签筛选 ----------
   // 每个网格有一个 key；筛选状态记在 FILTER[key]，多个标签同时选中 = 都要有
-  const LISTS = {}, FILTER = {}, PART = {}, PARTS = {};
+  const LISTS = {}, FILTER = {}, PART = {}, PARTS = {}, BY = {};
   function gallery(key, list, opt = {}) {
-    LISTS[key] = list; FILTER[key] = FILTER[key] || new Set(); PARTS[key] = opt.parts || null; PART[key] = PART[key] || '全部';
+    LISTS[key] = list; FILTER[key] = FILTER[key] || new Set(); PARTS[key] = opt.parts || null; PART[key] = PART[key] || '全部'; BY[key] = BY[key] || '全部';
     const tc = {}; list.forEach(p => (p.tags || []).forEach(t => tc[t] = (tc[t] || 0) + 1));
     const tags = Object.entries(tc).sort((a, b) => b[1] - a[1]);
     const bar = !opt.noTags && tags.length > 1 ? `<div class="tagbar" data-gal="${key}"><span class="tlb">按标签筛选</span>${tags.map(([t, n]) => `<button class="chip" data-tag="${esc(t)}" aria-pressed="${FILTER[key].has(t)}">${esc(t)} <small>${n}</small></button>`).join('')}<button class="chip clr" data-clear>清除</button></div>` : '';
     const parts = opt.parts ? `<div class="parts" data-part="${key}">${partBtns(key)}</div>` : '';
-    return `${parts}${bar}<div class="photos" id="g-${key}">${gridHTML(key)}</div>`;
+    const by = list.length ? `<div class="tagbar bys" data-by="${key}"><span class="tlb">谁发的</span>${byBtns(key)}</div>` : '';
+    return `${parts}${by}${bar}<div class="photos" id="g-${key}">${gridHTML(key)}</div>`;
   }
   function partBtns(key) { const l = LISTS[key], ps = PARTS[key]; const other = l.filter(p => !ps.includes(p.part)).length; return ['全部', ...ps, ...(other ? ['未分类'] : [])].map(t => { const n = t === '全部' ? l.length : t === '未分类' ? other : l.filter(p => p.part === t).length; return `<button data-p="${esc(t)}" aria-pressed="${PART[key] === t}"${n ? '' : ' class="z"'}>${esc(t)} <small>${n}</small></button>`; }).join(''); }
-  function shown(key) { const f = FILTER[key], pt = PART[key], ps = PARTS[key]; return LISTS[key].filter(p => [...f].every(t => (p.tags || []).includes(t)) && (!ps || pt === '全部' || (pt === '未分类' ? !ps.includes(p.part) : p.part === pt))); }
+  function byBtns(key) { const l = LISTS[key]; return ['全部', '本人', '别人'].map(t => { const n = t === '全部' ? l.length : l.filter(p => p.by === t).length; return `<button class="chip" data-b="${t}" aria-pressed="${BY[key] === t}">${t === '全部' ? '全部' : t + '发的'} <small>${n}</small></button>`; }).join(''); }
+  function shown(key) { const f = FILTER[key], pt = PART[key], ps = PARTS[key], b = BY[key]; return LISTS[key].filter(p => (b === '全部' || p.by === b) && [...f].every(t => (p.tags || []).includes(t)) && (!ps || pt === '全部' || (pt === '未分类' ? !ps.includes(p.part) : p.part === pt))); }
   function gridHTML(key) {
     const l = shown(key);
     if (!LISTS[key].length) return `<p class="empty">这里还没有图片。在 data.js 的 PHOTOS 里加一行就会出现。</p>`;
     if (!l.length) return `<p class="empty">没有同时带这些标签的图片。</p>`;
-    return l.map(p => `<div>${thumb(p, key)}<div class="pcap">${esc(p.cap || '')}<span>${dot(p.date)}${p.part ? ' · ' + esc(p.part) : ''}</span></div></div>`).join('');
+    return l.map(p => `<div>${thumb(p, key)}<div class="pcap">${esc(p.cap || '')}<span>${dot(p.date)}${p.part ? ' · ' + esc(p.part) : ''}</span>${byLine(p)}</div></div>`).join('');
   }
+  function byLine(p) { return p.by ? `<span class="byl${p.by === '本人' ? ' me' : ''}">${p.by === '本人' ? '本人发' : '别人发'}${p.from ? ' · ' + esc(p.from) : ''}</span>` : ''; }
   $app.addEventListener('click', e => {
+    const bb = e.target.closest('[data-by] button');
+    if (bb) { const key = bb.parentElement.dataset.by; BY[key] = bb.dataset.b; bb.parentElement.innerHTML = '<span class="tlb">谁发的</span>' + byBtns(key); document.getElementById('g-' + key).innerHTML = gridHTML(key); return; }
     const pb = e.target.closest('[data-part] button');
     if (pb) { const key = pb.parentElement.dataset.part; PART[key] = pb.dataset.p; pb.parentElement.innerHTML = partBtns(key); document.getElementById('g-' + key).innerHTML = gridHTML(key); return; }
     const chip = e.target.closest('[data-gal] .chip');
@@ -276,7 +286,7 @@ h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing
       ${p.cap ? `<p class="lbcap">${esc(p.cap)}</p>` : ''}${p.sample ? '<span class="note" style="margin:0">示例占位图，不是真实图片</span>' : ''}
       ${links ? `<div class="lbl">出处分类</div><div class="lbrow">${links}</div>` : ''}
       ${(p.tags || []).length ? `<div class="lbl">标签</div><div class="lbrow">${p.tags.map(t => `<a class="lk tg" href="#tag/${encodeURIComponent(t)}">#${esc(t)}</a>`).join('')}</div>` : ''}
-      ${p.source ? `<div class="lbsrc">来源：<a href="${esc(p.source)}" target="_blank" rel="noopener">${esc(p.source)}</a></div>` : ''}
+      ${p.by || p.source ? `<div class="lbl">来源</div><div class="lbrow">${p.by ? `<span class="lk ${p.by === '本人' ? 'tg' : 'gy'}">${p.by === '本人' ? '本人发' : '别人发'}${p.from ? ' · ' + esc(p.from) : ''}</span>` : ''}${p.source ? `<a class="lbsrc" href="${esc(p.source)}" target="_blank" rel="noopener">查看原帖 →</a>` : ''}</div>` : ''}
       <div class="lbnav"><button id="lbp" ${cur.i ? '' : 'disabled'}>← 上一张</button><button id="lbn" ${cur.i < cur.list.length - 1 ? '' : 'disabled'}>下一张 →</button></div>
       <div class="lbpos">${cur.i + 1} / ${cur.list.length}</div>`;
   }
