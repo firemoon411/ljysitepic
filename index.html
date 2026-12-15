@@ -287,7 +287,7 @@ h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing
       ${p.cap ? `<p class="lbcap">${esc(p.cap)}</p>` : ''}${p.sample ? '<span class="note" style="margin:0">示例占位图，不是真实图片</span>' : ''}
       ${links ? `<div class="lbl">出处分类</div><div class="lbrow">${links}</div>` : ''}
       ${(p.tags || []).length ? `<div class="lbl">标签</div><div class="lbrow">${p.tags.map(t => `<a class="lk tg" href="#tag/${encodeURIComponent(t)}">#${esc(t)}</a>`).join('')}</div>` : ''}
-      ${p.by || p.source ? `<div class="lbl">来源</div><div class="lbrow">${p.by ? `<span class="lk ${p.by === '本人' ? 'tg' : 'gy'}">${esc(p.by)}发${p.from ? ' · ' + esc(p.from) : ''}</span>` : ''}${p.source ? `<a class="lbsrc" href="${esc(p.source)}" target="_blank" rel="noopener">查看原帖 →</a>` : ''}</div>` : ''}
+      ${p.by ? `<div class="lbl">来源</div><div class="lbrow">${p.by ? `<span class="lk ${p.by === '本人' ? 'tg' : 'gy'}">${esc(p.by)}发${p.from ? ' · ' + esc(p.from) : ''}</span>` : ''}</div>` : ''}
       <div class="lbnav"><button id="lbp" ${cur.i ? '' : 'disabled'}>← 上一张</button><button id="lbn" ${cur.i < cur.list.length - 1 ? '' : 'disabled'}>下一张 →</button></div>
       <div class="lbpos">${cur.i + 1} / ${cur.list.length}</div>`;
   }
