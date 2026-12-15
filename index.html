@@ -174,6 +174,7 @@ h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing
 .mday h3 a{text-decoration:none}.mday h3 a:hover{color:var(--acc)}.mday h3 span{font:500 14px "Noto Sans SC",sans-serif;color:var(--mute)}
 .mday .photos{padding-block:12px 0}
 .nocap .pcap{display:none}
+.pcap .ctx{font-style:normal}.pcap .ptags{display:none}.notext .pcap .ctx{display:none}.notext .pcap .ptags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.notext .pcap .ptags .lk{font-size:12px;padding:0 8px}
 /* 看大图 */
 .lb{border:0;padding:0;border-radius:16px;background:var(--bg);color:var(--ink);width:min(1000px,calc(100vw - 24px));max-height:calc(100vh - 24px)}
 .lb::backdrop{background:rgba(0,0,0,.7)}
@@ -253,7 +254,7 @@ h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing
     const l = shown(key);
     if (!LISTS[key].length) return `<p class="empty">这里还没有图片。在 data.js 的 PHOTOS 里加一行就会出现。</p>`;
     if (!l.length) return `<p class="empty">没有同时带这些标签的图片。</p>`;
-    return l.map(p => `<div>${thumb(p, key)}<div class="pcap">${esc(p.cap || '')}<span>${dot(p.date)}${p.part ? ' · ' + esc(p.part) : ''}</span>${byLine(p)}</div></div>`).join('');
+    return l.map(p => `<div>${thumb(p, key)}<div class="pcap"><em class="ctx">${esc(p.cap || '')}</em><span>${dot(p.date)}${p.part ? ' · ' + esc(p.part) : ''}</span>${byLine(p)}${(p.tags || []).length ? `<span class="ptags">${p.tags.map(t => `<a class="lk tg" href="#tag/${encodeURIComponent(t)}">#${esc(t)}</a>`).join('')}</span>` : ''}</div></div>`).join('');
   }
   function byLine(p) { return p.by ? `<span class="byl${p.by === '本人' ? ' me' : ''}">${esc(p.by)}发${p.from ? ' · ' + esc(p.from) : ''}</span>` : ''; }
   $app.addEventListener('click', e => {
@@ -437,7 +438,7 @@ h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing
     if (allOrder === 'desc') ps = ps.slice().sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
     const yb = ['全部', ...yrs].map(y => `<button data-ay="${y}" aria-pressed="${y === allYear}">${y} <small style="opacity:.6">${y === '全部' ? PHOTOS.length : PHOTOS.filter(p => p.date.startsWith(y)).length}</small></button>`).join('');
     const ob = [['desc', '从新到旧'], ['asc', '从旧到新']].map(([k, t]) => `<button data-ao="${k}" aria-pressed="${k === allOrder}">${t}</button>`).join('');
-    return `<div class="wrap nocap">${top('', ['#', '<b>李濬荣</b> 图片站'])}<div class="mhero"><div><h2 class="mtitle">全部图片</h2><p class="msub">${allYear === '全部' ? '' : allYear + ' 年 · '}${ps.length} 张，按日期${allOrder === 'desc' ? '从新到旧' : '从旧到新'}</p></div></div>
+    return `<div class="wrap notext">${top('', ['#', '<b>李濬荣</b> 图片站'])}<div class="mhero"><div><h2 class="mtitle">全部图片</h2><p class="msub">${allYear === '全部' ? '' : allYear + ' 年 · '}${ps.length} 张，按日期${allOrder === 'desc' ? '从新到旧' : '从旧到新'}</p></div></div>
       <nav class="pills" data-pills="all" style="border-bottom:0;padding-bottom:12px">${yb}</nav><nav class="pills" data-pills="all">${ob}</nav>${gallery('all', ps)}</div>`;
   }
   function notFound() { return `<div class="wrap">${top('')}<p class="empty">找不到这个页面。<a href="#">回首页</a></p></div>`; }
