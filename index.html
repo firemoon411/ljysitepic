@@ -314,7 +314,7 @@ h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing
       <p class="intro">共 <b>${PHOTOS.length}</b> 张图片 · <b>${tagList.length}</b> 个标签 · 覆盖 <b>${yrs.size}</b> 个年份 · <a href="add.html" style="color:var(--acc);font-weight:700">＋ 加照片</a></p>
       ${hasSample ? '<p class="note">现在显示的是示例占位图，等你提供真实图片后替换</p>' : ''}</div></header>
       <section class="wrap works" aria-label="浏览方式">
-        ${card('#cal', '按日历', `${FIRST}–${LAST}`, '', '年 → 月 → 日，看每一天的图片', PHOTOS.slice().reverse(), true)}
+        ${card('#cal', '按日历', `${FIRST}–${LAST}`, '', '年 → 月 → 日，看每一天的图片', [], true)}
         ${card('#album', '按专辑', albN, ` / ${ALBUMS.length} 张专辑有图`, 'U-KISS、UNB、个人、OST、合作、MV', PHOTOS.filter(p => p.album).reverse())}
         ${card('#role', '按出演角色', roN, ` / ${ROLES.length} 个角色有图`, '电视剧、电影、音乐剧里的角色', PHOTOS.filter(p => p.role).reverse())}
         ${card('#act', '按活动 · 采访 · 杂志', acN, ` / ${ACTS.length} 项有图`, '演唱会、见面会、签售、发布会、颁奖、采访、杂志', PHOTOS.filter(p => p.act).reverse())}
