@@ -305,7 +305,7 @@ h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing
 
   // ---------- 首页 ----------
   function home() {
-    const latest = PHOTOS.slice(-12).reverse();
+    const latest = PHOTOS.slice().sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id)).slice(0, 30);
     const pv = (arr, k = 5) => `<div class="strip">${arr.slice(0, k).map(p => `<span class="th">${img(p)}</span>`).join('')}</div>`;
     const card = (h, t, n, unit, x, list, wide) => `<a class="work${wide ? ' wide' : ''}" href="${h}"><span class="wk">${t}<span>查看 →</span></span><span class="wd8">${n}<small>${unit}</small></span><span class="wx">${x}</span>${list.length ? pv(list, wide ? 10 : 3) : ''}</a>`;
     const yrs = new Set(PHOTOS.map(p => p.date.slice(0, 4)));
@@ -319,7 +319,7 @@ h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing
         ${card('#role', '按出演角色', roN, ` / ${ROLES.length} 个角色有图`, '电视剧、电影、音乐剧里的角色', PHOTOS.filter(p => p.role).reverse())}
         ${card('#act', '按活动 · 采访 · 杂志', acN, ` / ${ACTS.length} 项有图`, '演唱会、见面会、签售、发布会、颁奖、采访、杂志', PHOTOS.filter(p => p.act).reverse())}
       </section>
-      <section class="wrap sec"><h2 class="sh">最近日期的图片<a href="#all">查看更多 →</a></h2><div class="photos" style="padding-top:0">${(LISTS.latest = latest, latest.map(p => `<div>${thumb(p, 'latest')}<div class="pcap">${esc(p.cap)}<span>${dot(p.date)}</span></div></div>`).join(''))}</div></section>
+      <section class="wrap sec"><h2 class="sh">最近日期的图片<a href="#all">查看更多 →</a></h2><div class="photos" id="latest" style="padding-top:0">${(LISTS.latest = latest, latest.map(p => `<div>${thumb(p, 'latest')}<div class="pcap">${esc(p.cap)}<span>${dot(p.date)}</span></div></div>`).join(''))}</div></section>
       <section class="wrap sec"><h2 class="sh">标签<a href="#tag">全部标签 →</a></h2><div class="cloud" style="padding-top:0">${tagList.map(([t, n]) => `<a class="chip" href="#tag/${encodeURIComponent(t)}">${esc(t)} <small>${n}</small></a>`).join('')}</div></section>`;
   }
 
@@ -469,10 +469,19 @@ h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing
     else if (sec === 'all') html = all();
     else html = home();
     const y = scrollY;
-    $app.innerHTML = html;
+    $app.innerHTML = html; fitLatest();
     window.scrollTo(0, keep ? y : 0);
     document.title = (sec === 'all' ? '全部图片 · ' : sec ? (NAV.find(n => n[0] === sec) || ['', ''])[1] + ' · ' : '') + '李濬荣图片站';
   }
+  // 最近日期的图片：按当前宽度只显示整行（电脑 2 行，手机 3 行）
+  function fitLatest() {
+    const g = document.getElementById('latest');
+    if (!g) return;
+    const cols = getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
+    const n = cols * (cols <= 2 ? 3 : 2);
+    [...g.children].forEach((c, i) => { c.hidden = i >= n; });
+  }
+  addEventListener('resize', fitLatest);
   addEventListener('hashchange', () => route());
   route();
 })();
