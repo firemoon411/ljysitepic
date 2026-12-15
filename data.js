@@ -331,7 +331,7 @@ const PHOTOS = [
   {id: "x20140614", src: "photos/2014/x-20140614.webp", date: "2014-06-14", by: "本人", from: "X", tags: [], cap: "收到花和礼物"},
   {id: "x20140827", src: "photos/2014/x-20140827.webp", date: "2014-08-27", by: "本人", from: "X", tags: ["自拍"], cap: "比心自拍"},
   {id: "x20141026", src: "photos/2014/x-20141026.webp", date: "2014-10-26", by: "本人", from: "X", tags: ["自拍"], cap: "两人合影"},
-  {id: "x20141207", src: "photos/2014/x-20141207.webp", date: "2014-12-07", by: "本人", from: "X", tags: ["自拍", "校服"], cap: "毛背心衬衫领带"},
+  {id: "x20141207", src: "photos/2014/x-20141207.webp", date: "2014-12-07", by: "本人", from: "X", tags: ["自拍"], cap: "毛背心衬衫领带"},
   {id: "x20150122", src: "photos/2015/x-20150122.webp", date: "2015-01-22", by: "本人", from: "X", tags: [], cap: "生日抱着礼物"},
   {id: "x20150214", src: "photos/2015/x-20150214.webp", date: "2015-02-14", by: "本人", from: "X", tags: ["自拍"], cap: "情人节拿着巧克力"},
   {id: "x20150219", src: "photos/2015/x-20150219.webp", date: "2015-02-19", by: "本人", from: "X", tags: [], cap: "手指比心"},
