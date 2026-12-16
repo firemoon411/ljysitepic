@@ -775,4 +775,12 @@ const PHOTOS = [
   {id: "ig20250914_7", src: "photos/2025/ig-20250914-7.webp", date: "2025-09-14", by: "本人", from: "Instagram", tags: [], cap: "站在「COS」店外的街上"},
   {id: "ig20250914_8", src: "photos/2025/ig-20250914-8.webp", date: "2025-09-14", by: "本人", from: "Instagram", tags: [], cap: "背对镜头走在石板路上"},
   {id: "ig20250914_9", src: "photos/2025/ig-20250914-9.webp", date: "2025-09-14", by: "本人", from: "Instagram", tags: [], cap: "在店里，前面挡着几枝干花"},
+  {id: "ig20200511", src: "photos/2020/ig-20200511.webp", date: "2020-05-11", by: "本人", from: "Instagram", tags: [], cap: "穿白 T 恤站在铁门前"},
+  {id: "ig20200511_2", src: "photos/2020/ig-20200511-2.webp", date: "2020-05-11", by: "本人", from: "Instagram", tags: [], cap: "穿白 T 恤站在铁门前笑"},
+  {id: "ig20200526", src: "photos/2020/ig-20200526.webp", date: "2020-05-26", by: "本人", from: "Instagram", tags: [], cap: "戴口罩抱着画框"},
+  {id: "ig20200526_2", src: "photos/2020/ig-20200526-2.webp", date: "2020-05-26", by: "本人", from: "Instagram", tags: [], cap: "戴口罩抱着画框侧身站着"},
+  {id: "ig20200531", src: "photos/2020/ig-20200531.webp", date: "2020-05-31", by: "本人", from: "Instagram", tags: [], cap: "穿黄色条纹 T 恤靠墙站着"},
+  {id: "ig20200531_2", src: "photos/2020/ig-20200531-2.webp", date: "2020-05-31", by: "本人", from: "Instagram", tags: [], cap: "站在涂鸦红墙前"},
+  {id: "ig20200531_3", src: "photos/2020/ig-20200531-3.webp", date: "2020-05-31", by: "本人", from: "Instagram", tags: [], cap: "站在涂鸦红墙前侧身"},
+  {id: "ig20200621", src: "photos/2020/ig-20200621.webp", date: "2020-06-21", by: "本人", from: "Instagram", tags: [], cap: "闭着眼睛笑，肩上搭着绿色毛衣"},
 ];
