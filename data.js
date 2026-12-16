@@ -639,4 +639,12 @@ const PHOTOS = [
   {id: "ig20261212_2", src: "photos/2026/ig-20261212-2.webp", date: "2026-12-12", by: "本人", from: "Instagram", tags: [], cap: "架子上标着数字的黄色方块"},
   {id: "ig20261212_3", src: "photos/2026/ig-20261212-3.webp", date: "2026-12-12", by: "本人", from: "Instagram", tags: [], cap: "阳光下的芦苇和松树"},
   {id: "ig20261212_4", src: "photos/2026/ig-20261212-4.webp", date: "2026-12-12", by: "本人", from: "Instagram", tags: [], cap: "几个穿军装的人在公交候车亭合影"},
+  {id: "ig20260928_10", src: "photos/2026/ig-20260928-10.webp", date: "2026-09-28", by: "本人", from: "Instagram", tags: ["西装"], cap: "穿黑色西装靠墙拿着稿纸"},
+  {id: "ig20260928_11", src: "photos/2026/ig-20260928-11.webp", date: "2026-09-28", by: "本人", from: "Instagram", tags: [], cap: "摄像机屏幕里的他"},
+  {id: "ig20260928_12", src: "photos/2026/ig-20260928-12.webp", date: "2026-09-28", by: "本人", from: "Instagram", tags: ["西装"], cap: "夜晚站在街边老建筑前"},
+  {id: "ig20260928_13", src: "photos/2026/ig-20260928-13.webp", date: "2026-09-28", by: "本人", from: "Instagram", tags: ["西装"], cap: "坐在窗边看手机"},
+  {id: "ig20260928_14", src: "photos/2026/ig-20260928-14.webp", date: "2026-09-28", by: "本人", from: "Instagram", tags: [], cap: "低头坐在摆着花和照片的桌前"},
+  {id: "ig20260928_15", src: "photos/2026/ig-20260928-15.webp", date: "2026-09-28", by: "本人", from: "Instagram", tags: [], cap: "门上贴着「3 - JUNGYO」的纸条"},
+  {id: "ig20260928_8", src: "photos/2026/ig-20260928-8.webp", date: "2026-09-28", by: "本人", from: "Instagram", tags: ["西装"], cap: "穿黑色西装站在玫瑰花丛里"},
+  {id: "ig20260928_9", src: "photos/2026/ig-20260928-9.webp", date: "2026-09-28", by: "本人", from: "Instagram", tags: ["西装"], cap: "穿黑色西装站在玫瑰花架下"},
 ];
