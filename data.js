@@ -1284,4 +1284,11 @@ const PHOTOS = [
   {id: "ig20240404_4", src: "photos/2024/ig-20240404-4.webp", date: "2024-04-04", by: "本人", from: "Instagram", tags: [], cap: "在海边礁石上抱着东西"},
   {id: "ig20240407_3", src: "photos/2024/ig-20240407-3.webp", date: "2024-04-07", by: "本人", from: "Instagram", tags: [], cap: "樱花路上的背影"},
   {id: "ig20240407_4", src: "photos/2024/ig-20240407-4.webp", date: "2024-04-07", by: "本人", from: "Instagram", tags: ["自拍"], cap: "樱花树下和大家自拍"},
+  {id: "ig20240130", src: "photos/2024/ig-20240130.webp", date: "2024-01-30", by: "本人", from: "Instagram", tags: [], cap: "「로얄로더」海报"},
+  {id: "ig20240210", src: "photos/2024/ig-20240210.webp", date: "2024-02-10", by: "本人", from: "Instagram", tags: ["帽子"], cap: "戴毛线帽蹲在草地上逗小狗"},
+  {id: "ig20240210_2", src: "photos/2024/ig-20240210-2.webp", date: "2024-02-10", by: "本人", from: "Instagram", tags: ["帽子"], cap: "在草地上和小狗玩"},
+  {id: "ig20240222", src: "photos/2024/ig-20240222.webp", date: "2024-02-22", by: "本人", from: "Instagram", tags: ["西装"], cap: "穿条纹西装在黑色背景前"},
+  {id: "ig20240222_2", src: "photos/2024/ig-20240222-2.webp", date: "2024-02-22", by: "本人", from: "Instagram", tags: ["西装"], cap: "穿条纹西装歪头"},
+  {id: "ig20240222_3", src: "photos/2024/ig-20240222-3.webp", date: "2024-02-22", by: "本人", from: "Instagram", tags: ["西装"], cap: "穿条纹西装，画面模糊"},
+  {id: "ig20240225_3", src: "photos/2024/ig-20240225-3.webp", date: "2024-02-25", by: "本人", from: "Instagram", tags: ["自拍"], cap: "停车场凸面镜里的自拍"},
 ];
