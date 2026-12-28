@@ -180,7 +180,7 @@ const ACTS = [
 
 // 图片
 // src：图片地址（建议放 photos/年份/ 下面，例如 'photos/2025/last-dance-01.webp'）；为空时显示占位图
-// date：拍摄 / 发布日期 YYYY-MM-DD，决定它出现在日历哪一天
+// date：拍摄 / 发布日期 YYYY-MM-DD，决定它出现在日历哪一天；不知道日期就写 ""（只出现在专辑/角色/活动页和全部图片里，不进日历）
 // album / role / act：填上面对应的 id，可以只填一个，也可以都不填
 // part：小类。专辑：概念照 / 打歌舞台 / 签售 / 幕后花絮；角色：剧照 / 海报 / 片场花絮 / 宣传照；
 //      活动：现场 / 后台 / 官方照 / 媒体照片（小类列表在下面 SUBS 里改）
@@ -1291,4 +1291,7 @@ const PHOTOS = [
   {id: "ig20240222_2", src: "photos/2024/ig-20240222-2.webp", date: "2024-02-22", by: "本人", from: "Instagram", tags: ["西装"], cap: "穿条纹西装歪头"},
   {id: "ig20240222_3", src: "photos/2024/ig-20240222-3.webp", date: "2024-02-22", by: "本人", from: "Instagram", tags: ["西装"], cap: "穿条纹西装，画面模糊"},
   {id: "ig20240225_3", src: "photos/2024/ig-20240225-3.webp", date: "2024-02-25", by: "本人", from: "Instagram", tags: ["自拍"], cap: "停车场凸面镜里的自拍"},
+  // ---- 角色剧照（用户提供，日期和来源未给）----
+  {id: "r-please-don-t-meet-the-man-1", src: "photos/roles/please-don-t-meet-the-man-1.webp", date: "", role: "please-don-t-meet-the-man", part: "剧照", tags: [], cap: "剧照：穿消防服"},
+  {id: "r-melo-movie-1", src: "photos/roles/melo-movie-1.webp", date: "", role: "melo-movie", part: "剧照", tags: ["黑发"], cap: "剧照：穿粉色开衫"},
 ];

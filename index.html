@@ -209,7 +209,7 @@ h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing
   const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const p2 = n => String(n).padStart(2, '0');
   const WK = '日一二三四五六';
-  const dot = d => d.replace(/-/g, '.');
+  const dot = d => (d || '').replace(/-/g, '.');
   const byId = (arr) => Object.fromEntries(arr.map(x => [x.id, x]));
   const AL = byId(ALBUMS), RO = byId(ROLES), AC = byId(ACTS);
   PHOTOS.sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
@@ -254,7 +254,7 @@ h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing
     const l = shown(key);
     if (!LISTS[key].length) return `<p class="empty">这里还没有图片。在 data.js 的 PHOTOS 里加一行就会出现。</p>`;
     if (!l.length) return `<p class="empty">没有同时带这些标签的图片。</p>`;
-    return l.map(p => `<div>${thumb(p, key)}<div class="pcap"><em class="ctx">${esc(p.cap || '')}</em><span>${dot(p.date)}${p.part ? ' · ' + esc(p.part) : ''}</span>${byLine(p)}</div></div>`).join('');
+    return l.map(p => `<div>${thumb(p, key)}<div class="pcap"><em class="ctx">${esc(p.cap || '')}</em><span>${[dot(p.date), p.part ? esc(p.part) : ''].filter(Boolean).join(' · ')}</span>${byLine(p)}</div></div>`).join('');
   }
   function byLine(p) { return p.by ? `<span class="byl${p.by === '本人' ? ' me' : ''}">${esc(p.by)}发${p.from ? ' · ' + esc(p.from) : ''}</span>` : ''; }
   $app.addEventListener('click', e => {
@@ -285,7 +285,7 @@ h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing
     const p = cur.list[cur.i], d = new Date(p.date + 'T00:00:00');
     document.getElementById('lbimg').innerHTML = img(p, true);
     const links = linkOf(p);
-    document.getElementById('lbside').innerHTML = `<div class="lbtop"><a class="lbdate" href="#cal/${p.date}">${dot(p.date)} <small style="font:500 14px 'Noto Sans SC';color:var(--mute)">周${WK[d.getDay()]}</small></a><button class="lbx" id="lbx" aria-label="关闭">×</button></div>
+    document.getElementById('lbside').innerHTML = `<div class="lbtop">${p.date ? `<a class="lbdate" href="#cal/${p.date}">${dot(p.date)} <small style="font:500 14px 'Noto Sans SC';color:var(--mute)">周${WK[d.getDay()]}</small></a>` : '<span></span>'}<button class="lbx" id="lbx" aria-label="关闭">×</button></div>
       ${p.cap ? `<p class="lbcap">${esc(p.cap)}</p>` : ''}${p.sample ? '<span class="note" style="margin:0">示例占位图，不是真实图片</span>' : ''}
       ${links ? `<div class="lbl">出处分类</div><div class="lbrow">${links}</div>` : ''}
       ${(p.tags || []).length ? `<div class="lbl">标签</div><div class="lbrow">${p.tags.map(t => `<a class="lk tg" href="#tag/${encodeURIComponent(t)}">#${esc(t)}</a>`).join('')}</div>` : ''}
@@ -307,10 +307,10 @@ h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing
 
   // ---------- 首页 ----------
   function home() {
-    const newest = PHOTOS.slice().sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id)), latest = newest.slice(0, 30);
+    const newest = PHOTOS.filter(p => p.date).sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id)), latest = newest.slice(0, 30);
     const pv = (arr, k = 5) => `<div class="strip">${arr.slice(0, k).map(p => `<span class="th">${img(p)}</span>`).join('')}</div>`;
     const card = (h, t, n, unit, x, list, wide) => `<a class="work${wide ? ' wide' : ''}" href="${h}"><span class="wk">${t}<span>查看 →</span></span><span class="wd8">${n}<small>${unit}</small></span><span class="wx">${x}</span>${list.length ? pv(list, wide ? 10 : 3) : ''}</a>`;
-    const yrs = new Set(PHOTOS.map(p => p.date.slice(0, 4)));
+    const yrs = new Set(PHOTOS.filter(p => p.date).map(p => p.date.slice(0, 4)));
     const albN = ALBUMS.filter(a => count('album', a.id)).length, roN = ROLES.filter(r => count('role', r.id)).length, acN = ACTS.filter(a => count('act', a.id)).length;
     return `<header><div class="wrap"><div class="name"><h1>李濬荣</h1><div class="alt"><span class="ko">이준영</span><span class="en">LEE JUN-YOUNG</span><span class="born">图片站</span></div></div>
       <p class="intro">共 <b>${PHOTOS.length}</b> 张图片 · <b>${tagList.length}</b> 个标签 · 覆盖 <b>${yrs.size}</b> 个年份 · <a href="add.html" style="color:var(--acc);font-weight:700">＋ 加照片</a></p>
@@ -364,7 +364,7 @@ h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing
   }
   function calDay(k) {
     const [y, m] = k.split('-').map(Number), d = new Date(k + 'T00:00:00');
-    const days = [...new Set(PHOTOS.map(p => p.date))];
+    const days = [...new Set(PHOTOS.filter(p => p.date).map(p => p.date))];
     const prev = days.filter(x => x < k).pop(), next = days.find(x => x > k);
     const ps = inDay(k);
     const links = [...new Set(ps.map(p => linkOf(p)))].join('');
@@ -433,7 +433,7 @@ h1{font-size:clamp(48px,9vw,112px);font-weight:900;line-height:.9;letter-spacing
   // ---------- 全部图片 ----------
   let allYear = '全部', allOrder = 'desc';
   function all() {
-    const yrs = [...new Set(PHOTOS.map(p => p.date.slice(0, 4)))].sort().reverse();
+    const yrs = [...new Set(PHOTOS.filter(p => p.date).map(p => p.date.slice(0, 4)))].sort().reverse();
     let ps = PHOTOS.filter(p => allYear === '全部' || p.date.startsWith(allYear));
     if (allOrder === 'desc') ps = ps.slice().sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
     const yb = ['全部', ...yrs].map(y => `<button data-ay="${y}" aria-pressed="${y === allYear}">${y} <small style="opacity:.6">${y === '全部' ? PHOTOS.length : PHOTOS.filter(p => p.date.startsWith(y)).length}</small></button>`).join('');
